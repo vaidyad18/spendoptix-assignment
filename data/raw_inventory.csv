@@ -1,0 +1,17 @@
+row_id,source,package_name,publisher,app_or_channel,platform_type,format,language,geo,floor_cpm,avg_cpm,currency,est_impressions,impr_period,last_updated
+1,CuratorA,Premium OTT Mix,Viacom18,JioCinema,OTT,Video 15s/30s,Hindi,India,180,240,INR,42000000,monthly,2025-11-02
+2,CuratorB,Premium OTT Mix,JioStar,JioHotstar,OTT,Video 30s,Hindi;English,IN,2.6,3.1,USD,45000000,monthly,2026-11-20
+3,Direct,South Regional CTV,Sun TV Network,Sun TV,CTV,Video 20s,Tamil,Tamil Nadu,150,210,INR,1100000,daily,2026-10-15
+4,CuratorA,South Regional CTV,Sun TV Network,Sun NXT,OTT,Video 20s,Tamil;Telugu,South India,140,190,INR,9000000,monthly,2026-10-15
+5,CuratorB,Regional News South,Polimer Media,Polimer News,CTV,Video 20s,Telugu,Tamil Nadu,120,95,INR,3000000,monthly,2026-11-01
+6,Direct,Regional News South,Network18,News18 Tamil Nadu,CTV,Video 20s,Tamil,Chennai,130,165,INR,2500000,monthly,2026-11-01
+7,CuratorA,Regional News South,Network18,News18 TamilNadu,CTV,Video 20s,Tamil,Tamil Nadu,135,170,INR,2400000,monthly,2026-09-12
+8,CuratorB,Ecom Video,Swiggy,Swiggy,CTV,Video 10s,English,,220,280,INR,15000000,monthly,2026-11-18
+9,Direct,Ecom Static,Zomato,Zomato,In-app,Display 320x50,English,India,90,120,INR,60000000,monthly,2026-11-18
+10,CuratorA,Youth Pack,Match Group,Tinder,In-app,Display 300x250,English,Metro,160,210,INR,8000000,monthly,2026-08-30
+11,CuratorB,Super Premium,Conde Nast,GQ India,CTV,Display 300x250,English,India,300,420,INR,700000,monthly,2026-11-10
+12,Direct,Premium OTT Mix,Zee Entertainment,ZEE5,OTT,Video 15s/30s,Hindi;Tamil;Telugu,India,170,230,INR,30000000,monthly,2026-11-25
+13,CuratorA,Premium OTT Mix,Zee Entertainment,Zee5,OTT,Video 15s/30s,Hindi,India,175,,INR,28000000,monthly,2026-11-25
+14,CuratorB,South Regional CTV,Arha Media,aha,OTT,Video 20s,Telugu;Tamil,AP;Telangana,150,200,INR,6000000,monthly,2026-11-05
+15,Direct,South Regional CTV,Malayala Manorama,ManoramaMAX,OTT,Video 20s,Malayalam,Kerala,140,185,INR,0,monthly,2026-11-05
+16,CuratorA,Youth Pack,Bumble Inc,Bumble,In-app,Video 6s,English,Metro,190,250,INR,5000000,monthly,2026-11-12
