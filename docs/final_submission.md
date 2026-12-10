@@ -41,7 +41,7 @@ I reviewed ZEE5, Network18, Sun TV Network and Swiggy using app-store listings, 
 - **Sun TV Network:** Sun TV and Sun NXT are different products: a television channel and an OTT app. They should remain separate inventory items.
 - **Swiggy:** Its Play listing identifies Swiggy Limited as the mobile-app developer. A third-party monitor reports a Google DIRECT seller declaration, but I did not independently validate the origin file or seller ID against sellers.json.
 
-I added `scripts/verify_sellers.py` to fetch ads.txt/app-ads.txt, parse DIRECT/RESELLER declarations and validate Google seller IDs against Google's sellers.json. The crawler's output is evidence to inspect, not automatic certification. It does not establish that a domain-level seller declaration applies to a specific package, device, CTV placement or deal. No SSP is represented as verified for the four sample offers where evidence is incomplete.
+I added `scripts/verify_sellers.py` to fetch ads.txt/app-ads.txt and parse DIRECT/RESELLER declarations. The submitted collection run retrieved 6 of 8 configured files (Network18, Sun NXT and Swiggy returned HTTP 200; both ZEE5 endpoints returned HTTP 403) and parsed 6,516 declarations. This run used `--skip-sellers-json`, so those declarations were **not** cross-checked against sellers.json. The script also supports optional sellers.json validation, fetching each distinct ad-system domain once. The crawler's output is evidence to inspect, not automatic certification. It does not establish that a domain-level seller declaration applies to a specific package, device, CTV placement or deal. No SSP is represented as verified for the four sample offers where evidence is incomplete.
 
 ## 5. Product Thinking
 
