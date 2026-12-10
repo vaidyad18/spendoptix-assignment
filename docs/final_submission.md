@@ -129,6 +129,23 @@ Recommended implementation sequence:
 
 The guiding principle is simple: make inventory trustworthy before making it easier to buy.
 
+## 7. AI Usage and Manual Verification
+
+AI assistance was used during the assignment for:
+- Reviewing the data-quality approach and identifying potential edge cases.
+- Refining the canonical inventory model and matching strategy.
+- Structuring documentation and improving clarity.
+- Reviewing Python implementation logic and identifying potential issues.
+
+**Manually performed and checked:**
+- Created and reviewed the sample inventory dataset.
+- Reviewed the data-quality rules and cleaning assumptions.
+- Examined the generated audit and matching outputs.
+- Reviewed publisher and app information from public sources.
+- Evaluated which findings could be confirmed and which required further verification.
+
+AI-generated suggestions were treated as recommendations, not authoritative evidence. Unverified assumptions and incomplete seller information have been explicitly documented.
+
 ---
 
 ## Appendix
