@@ -11,7 +11,7 @@ print("Total rows:", len(df))
 print("Total columns:", len(df.columns))
 
 print("\n========== COLUMN INFORMATION ==========")
-print(df.info())
+df.info()
 
 print("\n========== MISSING VALUES ==========")
 print(df.isnull().sum())
