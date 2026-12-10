@@ -1,15 +1,14 @@
 
+from pathlib import Path
 import pandas as pd
 
-# =====================================================
-# 1. CONFIGURATION
-# =====================================================
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 AUDIT_DATE = pd.Timestamp("2026-12-10")
 STALE_AFTER_DAYS = 90
 
-INPUT_FILE = "data/raw_inventory.csv"
-OUTPUT_FILE = "data_quality_issues.csv"
+INPUT_FILE = BASE_DIR / "data" / "raw_inventory.csv"
+OUTPUT_FILE = BASE_DIR / "data" / "data_quality_issues.csv"
 
 df = pd.read_csv(INPUT_FILE)
 
