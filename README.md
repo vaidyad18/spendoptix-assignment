@@ -56,7 +56,7 @@ spendoptix-assignment/
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/vaidyad18/spendoptix-assignment.git
 cd spendoptix-assignment
 ```
 
