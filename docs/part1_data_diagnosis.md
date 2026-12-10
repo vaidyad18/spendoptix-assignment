@@ -16,7 +16,7 @@ The analysis preserves all 16 original records. No records have been deleted, an
 | Currency inconsistency | 2 | Row 2 uses USD while the remaining records use INR. CPM comparisons become misleading without currency normalization. | Preserve the original currency. Convert using a documented FX rate and conversion date before comparing prices. |
 | Impression-period inconsistency | 3 | Row 3 reports 1.1 million impressions daily, while other records use monthly figures. | Retain the raw value and period. A 30-day estimate is 33 million impressions, but it must be labelled as an estimate and verified with the source. |
 | Pricing anomaly | 5 | The floor CPM of ₹120 is higher than the average CPM of ₹95. This may indicate incorrect data or inconsistent pricing definitions. | Confirm the meaning, reporting period, and source of both values. Do not automatically change either value. |
-| Language inconsistency | 5, 12–13 | Polimer News is listed as Telugu despite its Tamil Nadu context. ZEE5 records also contain conflicting language coverage. | Verify language availability using official publisher or app information. Store multiple supported languages separately where applicable. |
+| Language inconsistency | 5, 12–13 | Polimer News is listed as Telugu, but its official site and TRAI's channel list identify it as Tamil. ZEE5 records also contain conflicting language coverage. | Keep the source value, add a separate evidence-backed Tamil suggestion for Polimer, and confirm package-level targeting. Verify ZEE5 language coverage with the publisher. |
 | Platform mismatch | 8, 11 | Swiggy is classified as CTV, while GQ India's CTV record uses a 300x250 display format. These classifications may lead to incorrect buyer targeting. | Confirm the actual device, app environment, and ad format. Block records from planner-facing results until verified. |
 | Missing geography | 8 | Without geography, planners cannot reliably determine whether the inventory meets campaign targeting requirements. | Obtain the supported targeting geography from the publisher or source. Do not infer it. |
 | Inconsistent geography taxonomy | 1–4, 6–7, 10, 14, 16 | Values mix country codes, cities, states, regions, and broad labels such as Metro. This makes filtering and matching unreliable. | Adopt a standard geography hierarchy with country, state, city, and region fields. Preserve the original source value for traceability. |
@@ -24,7 +24,7 @@ The analysis preserves all 16 original records. No records have been deleted, an
 | Zero estimated impressions | 15 | A record with zero estimated impressions may not represent currently available or deliverable inventory. | Confirm availability and reporting period. Keep it out of sellable inventory until validated. |
 | Stale records | 1, 10 | Row 1 was last updated on 2 November 2025 and row 10 on 30 August 2026. Stale data can make pricing and availability unreliable. | Introduce source-specific freshness rules and request refreshed data before activating stale offers. |
 | Product identity ambiguity | 3–4 | Sun TV and Sun NXT belong to the same parent publisher but represent different products: a linear TV channel and an OTT service. | Maintain separate canonical inventory records under the same publisher. |
-| Brand-safety consideration | 10 | Tinder appears in a Youth Pack. Its inclusion requires appropriate age eligibility and campaign suitability controls. | Verify audience eligibility and apply age and brand-safety restrictions before making the package available. |
+| Brand-safety consideration | 10, 16 | Tinder and Bumble both appear in a Youth Pack. Their inclusion requires appropriate age eligibility and campaign suitability controls. | Apply age and brand-safety restrictions to both properties before making the package available. |
 
 ### Additional completeness gaps
 
@@ -53,7 +53,7 @@ The following prioritisation considers buyer impact and quantifies the scale whe
 | 4 | Currency and pricing validity | Row 2 is USD while the others are INR; row 5 has floor ₹120 above average ₹95. Both prevent reliable price comparisons until verified. |
 | 5 | Sellability / availability and brand suitability | Row 15 has zero impressions. Tinder and Bumble both sit in a Youth Pack and require age and brand-safety controls. These are inventory-eligibility gates, not cosmetic data issues. |
 
-Freshness, missing fields, language conflicts, geography inconsistencies, and brand safety are also important. They should be addressed as part of the data-quality workflow, even though they are not in the top five immediate priorities.
+Freshness, missing fields, language conflicts, geography inconsistencies, and brand safety are also important. They should be addressed as part of the data-quality workflow, even though they are not all separately ranked in the top five.
 
 ## 4. Cleaning Decisions and Assumptions
 
