@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import pandas as pd
 from itertools import combinations
@@ -7,6 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 INPUT_FILE = BASE_DIR / "data" / "raw_inventory.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "inventory_match_candidates.csv"
+RULES_FILE = BASE_DIR / "config" / "validation_rules.json"
 
 
 def normalize_name(value):
@@ -18,17 +20,10 @@ def normalize_name(value):
     return re.sub(r"[^a-z0-9]", "", value)
 
 
-# Explicitly maintained alias registry.
-# These are candidate relationships, not automatic merge instructions.
-ALIAS_GROUPS = {
-    "jiocinema": "jio_streaming",
-    "jiohotstar": "jio_streaming",
-}
-
-
-def get_alias_group(name):
+def get_alias_group(name, alias_groups):
+    """Look up an explicitly configured alias group."""
     normalized = normalize_name(name)
-    return ALIAS_GROUPS.get(normalized)
+    return alias_groups.get(normalized)
 
 
 def compare_attributes(a, b):
@@ -61,7 +56,7 @@ def compare_attributes(a, b):
     return conflicts
 
 
-def find_match_reason(a, b):
+def find_match_reason(a, b, alias_groups):
     app_a = normalize_name(a["app_or_channel"])
     app_b = normalize_name(b["app_or_channel"])
 
@@ -73,8 +68,8 @@ def find_match_reason(a, b):
         return "Exact normalized app name and publisher", 0.95
 
     # Candidate based on an explicitly maintained alias relationship.
-    alias_a = get_alias_group(a["app_or_channel"])
-    alias_b = get_alias_group(b["app_or_channel"])
+    alias_a = get_alias_group(a["app_or_channel"], alias_groups)
+    alias_b = get_alias_group(b["app_or_channel"], alias_groups)
 
     if alias_a and alias_a == alias_b:
         return "Known alias relationship requiring verification", 0.80
@@ -89,6 +84,11 @@ def main():
         )
 
     df = pd.read_csv(INPUT_FILE)
+    rules = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+    alias_groups = {
+        normalize_name(name): group
+        for name, group in rules.get("known_alias_groups", {}).items()
+    }
 
     required_columns = [
         "row_id",
@@ -117,7 +117,7 @@ def main():
         a = df.loc[index_a]
         b = df.loc[index_b]
 
-        reason, score = find_match_reason(a, b)
+        reason, score = find_match_reason(a, b, alias_groups)
 
         if reason is None:
             continue
