@@ -127,12 +127,12 @@ No SSP is therefore marked as verified.
 **Public verification**
 
 - Swiggy's Google Play listing identifies Swiggy Limited as the app developer.
-- A third-party public app-ads.txt monitoring service reported one seller account for `swiggy.com/app-ads.txt`, identified as Google AdMob / Ad Manager.
-- The reported declaration was:
+- AppRankTrends, a third-party app-ads.txt monitoring service, reports one seller account for `swiggy.com/app-ads.txt`, identified as Google AdMob / Ad Manager.
+- The reported declaration is:
 
   `google.com, pub-2814910563621907, DIRECT`
 
-- The monitoring service reported checking the file on 6 December 2026. This is a secondary crawl result, not an independently validated publisher confirmation.
+- The AppRankTrends page displays the file check date as **12/6/2026** (6 December 2026). This is a secondary crawl result, not an independently validated publisher confirmation.
 
 **What the sample may be getting wrong**
 
@@ -211,7 +211,7 @@ All sources below were reviewed on 10 December 2026 unless otherwise indicated.
 ### Swiggy
 - [Swiggy Google Play listing](https://play.google.com/store/apps/details?id=in.swiggy.android)
 - [Swiggy app-ads.txt](https://swiggy.com/app-ads.txt)
-- [Third-party app-ads.txt monitoring result](https://appranktrends.com/app/android/in.swiggy.android?country=in)
+- [Third-party AppRankTrends app-ads.txt monitoring result](https://appranktrends.com/en/app/android/in.swiggy.android?country=in) — page displays a check date of 12/6/2026 (6 December 2026).
 
 ### Industry standards
 - [Google: ads.txt and app-ads.txt overview](https://support.google.com/admanager/answer/7441288)
