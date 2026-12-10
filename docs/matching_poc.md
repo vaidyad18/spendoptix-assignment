@@ -20,7 +20,7 @@ The script compares inventory records pairwise using:
 
 | Records | Candidate relationship | Reason |
 |---|---|---|
-| Rows 1 and 2 | JioCinema / JioHotstar | Explicit alias mapping; ownership and inventory continuity require verification. |
+| Rows 1 and 2 | JioCinema / JioHotstar | JioStar's official 14 February 2025 announcement says JioCinema and Disney+ Hotstar were brought together in JioHotstar; this confirms a product transition, not identical source-offer scope. |
 | Rows 6 and 7 | News18 Tamil Nadu / News18 TamilNadu | Normalised names and matching publisher. |
 | Rows 12 and 13 | ZEE5 / Zee5 | Normalised names and matching publisher. |
 
