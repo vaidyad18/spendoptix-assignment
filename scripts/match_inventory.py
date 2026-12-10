@@ -5,7 +5,7 @@ from itertools import combinations
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-INPUT_FILE = BASE_DIR / "data" / "cleaned_inventory.csv"
+INPUT_FILE = BASE_DIR / "data" / "raw_inventory.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "inventory_match_candidates.csv"
 
 
