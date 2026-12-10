@@ -4,11 +4,13 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_FILE = BASE_DIR / "data" / "raw_inventory.csv"
 ISSUES_FILE = BASE_DIR / "data" / "data_quality_issues.csv"
+MATCHES_FILE = BASE_DIR / "data" / "inventory_match_candidates.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "cleaned_inventory.csv"
 ASSUMPTIONS_FILE = BASE_DIR / "docs" / "cleaning_assumptions.md"
 
 df = pd.read_csv(RAW_FILE)
 issues_df = pd.read_csv(ISSUES_FILE)
+matches_df = pd.read_csv(MATCHES_FILE)
 
 # Preserve every supplied field. Add normalized and proposed fields separately.
 df["normalized_geo"] = df["geo"].fillna("").astype(str).str.strip()
@@ -42,11 +44,12 @@ df["impressions_normalization_method"] = "Original monthly source value"
 df.loc[daily, "impressions_normalization_method"] = "Daily source value multiplied by 30; estimate only"
 
 # Candidate groups are review queues, not canonical identity decisions.
-candidate_groups = {
-    1: "MATCH-001", 2: "MATCH-001",
-    6: "MATCH-002", 7: "MATCH-002",
-    12: "MATCH-003", 13: "MATCH-003",
-}
+candidate_groups = {}
+for match_number, pair in enumerate(matches_df.itertuples(index=False), start=1):
+    group_id = f"MATCH-{match_number:03d}"
+    candidate_groups[int(pair.row_id_1)] = group_id
+    candidate_groups[int(pair.row_id_2)] = group_id
+
 df["candidate_match_group"] = df["row_id"].map(candidate_groups).fillna("")
 df["provisional_inventory_id"] = df["row_id"].map(lambda x: f"INV-SAMPLE-ROW-{int(x):03d}")
 df["canonical_identity_status"] = df["candidate_match_group"].map(
