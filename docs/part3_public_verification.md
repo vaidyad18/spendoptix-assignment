@@ -109,3 +109,12 @@ The third-party page displays a check date of 6 December 2026. This is secondary
 ## 5. Limitations and next steps
 
 A failed or unavailable seller-file request is not proof that inventory is unauthorised. Seller-file evidence must be connected to the exact app/domain, inventory product, seller account, and deal. For each publisher, the next step is to obtain the official file location and a sample deal ID from ad operations, then validate every seller account against its ad system's sellers.json and confirm the supply path.
+
+
+## 6. Reproducible crawler run (10 December 2026)
+
+The committed collection output records 8 configured file requests. Six returned HTTP 200: Network18/News18 ads.txt and app-ads.txt, Sun NXT ads.txt and app-ads.txt, and Swiggy ads.txt and app-ads.txt. Both configured ZEE5 endpoints returned HTTP 403 and are recorded as unavailable; this is not evidence that ZEE5 has no authorised sellers.
+
+The collection pass parsed 6,516 seller declarations from the retrieved files. It was run with `--skip-sellers-json`, so the declaration rows have not been independently matched against sellers.json. Treat these as parsed publisher-file declarations, not as 6,516 validated sellers or verified supply paths.
+
+The crawler's default mode now performs collection only. Optional `--validate-sellers-json` validation fetches each distinct ad-system domain once and reuses the indexed response across declarations. Even a matching sellers.json entry does not prove that a declaration covers the sample package, app, device, geography, CTV placement or deal.
