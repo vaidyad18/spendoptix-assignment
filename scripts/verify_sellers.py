@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Fetch publisher ads.txt/app-ads.txt and optionally validate seller IDs.
 
+By default this performs a fast, reproducible collection pass only. Pass
+--validate-sellers-json to check seller IDs against sellers.json. Validation
+downloads each ad-system sellers.json at most once, then reuses its index.
+
 This crawler records evidence; it does not certify inventory or infer that a
 seller declaration applies to a particular app, device, package, or deal.
 Uses only the Python standard library.
@@ -45,7 +49,7 @@ def parse_seller_lines(body: str, publisher: str, file_type: str, file_url: str)
     rows = []
     for line_number, raw in enumerate(body.splitlines(), start=1):
         line = raw.split("#", 1)[0].strip()
-        if not line or "=" in line and "," not in line:
+        if not line or ("=" in line and "," not in line):
             continue
         fields = [part.strip() for part in line.split(",")]
         if len(fields) < 3:
@@ -53,7 +57,7 @@ def parse_seller_lines(body: str, publisher: str, file_type: str, file_url: str)
         system, seller_id, relationship = fields[:3]
         if not re.fullmatch(r"[A-Za-z0-9.-]+", system):
             continue
-        if relationship.upper() not in {"DIRECT", "RESELLER"}:
+        if not seller_id or relationship.upper() not in {"DIRECT", "RESELLER"}:
             continue
         rows.append({
             "publisher": publisher,
@@ -72,26 +76,49 @@ def parse_seller_lines(body: str, publisher: str, file_type: str, file_url: str)
     return rows
 
 
-def validate_seller(row: dict, timeout: int):
-    # Google hosts sellers.json on its published storage endpoint.
-    # Other ad-system domains use the standard /sellers.json location.
-    domain = row["ad_system_domain"]
+def load_sellers_index(domain: str, timeout: int, cache: dict):
+    """Fetch and index sellers.json once per ad-system domain."""
+    if domain in cache:
+        return cache[domain]
+
     url = SELLERS_JSON_URLS.get(domain, "https://" + domain + "/sellers.json")
     status, final_url, body = fetch(url, timeout)
     if status != 200:
-        row["sellers_json_status"] = f"Fetch failed: HTTP {status}" if status else body
-        return
+        result = (f"Fetch failed: HTTP {status}" if status else body, {})
+        cache[domain] = result
+        return result
+
     try:
         data = json.loads(body)
     except json.JSONDecodeError:
-        row["sellers_json_status"] = "Invalid JSON"
-        return
+        result = ("Invalid JSON", {})
+        cache[domain] = result
+        return result
+
     sellers = data.get("sellers", []) if isinstance(data, dict) else []
-    match = next((s for s in sellers if str(s.get("seller_id", "")) == row["seller_id"]), None)
+    index = {
+        str(seller.get("seller_id", "")): seller
+        for seller in sellers
+        if isinstance(seller, dict) and seller.get("seller_id") is not None
+    }
+    result = (f"Loaded sellers.json ({final_url})", index)
+    cache[domain] = result
+    return result
+
+
+def validate_seller(row: dict, timeout: int, cache: dict):
+    domain = row["ad_system_domain"]
+    load_status, sellers_index = load_sellers_index(domain, timeout, cache)
+    if not sellers_index:
+        row["sellers_json_status"] = load_status
+        return
+
+    match = sellers_index.get(row["seller_id"])
     if not match:
         row["sellers_json_status"] = "Seller ID not found in fetched file"
         return
-    row["sellers_json_status"] = f"Found in sellers.json ({final_url})"
+
+    row["sellers_json_status"] = load_status.replace("Loaded ", "Found in ")
     row["seller_name"] = match.get("name", "")
     row["seller_domain"] = match.get("domain", "")
     row["seller_type"] = match.get("seller_type", "")
@@ -99,9 +126,14 @@ def validate_seller(row: dict, timeout: int):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--timeout", type=int, default=20)
-    parser.add_argument("--skip-sellers-json", action="store_true")
+    parser.add_argument("--timeout", type=int, default=5,
+                        help="Per-request timeout in seconds (default: 5)")
+    parser.add_argument("--validate-sellers-json", action="store_true",
+                        help="Validate seller IDs; each ad-system sellers.json is fetched once")
     args = parser.parse_args()
+
+    if args.timeout < 1:
+        parser.error("--timeout must be at least 1 second")
 
     if not PUBLISHERS_FILE.exists():
         raise SystemExit(f"Missing config: {PUBLISHERS_FILE}")
@@ -111,6 +143,7 @@ def main():
     checked_at = datetime.now(timezone.utc).isoformat()
     evidence_rows = []
     fetch_rows = []
+    sellers_json_cache = {}
 
     for publisher in publishers:
         name = publisher["publisher"]
@@ -130,8 +163,8 @@ def main():
                 parsed = parse_seller_lines(body, name, file_type, final_url)
                 for row in parsed:
                     row["checked_at_utc"] = checked_at
-                    if not args.skip_sellers_json:
-                        validate_seller(row, args.timeout)
+                    if args.validate_sellers_json:
+                        validate_seller(row, args.timeout, sellers_json_cache)
                     evidence_rows.append(row)
                 safe_name = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
                 (OUTPUT_DIR / f"{safe_name}_{file_type.replace('.', '_')}.txt").write_text(
@@ -160,6 +193,10 @@ def main():
 
     print(f"Publisher files checked: {len(fetch_rows)}")
     print(f"Seller declarations parsed: {len(evidence_rows)}")
+    if args.validate_sellers_json:
+        print(f"Distinct sellers.json domains checked: {len(sellers_json_cache)}")
+    else:
+        print("sellers.json validation: skipped (pass --validate-sellers-json to enable)")
     print(f"Fetch report: {fetch_path}")
     print(f"Seller report: {sellers_path}")
     print("Review each row manually. A domain-level declaration does not prove package-level or CTV authorisation.")
