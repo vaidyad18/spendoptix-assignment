@@ -1,181 +1,152 @@
 from pathlib import Path
 import pandas as pd
 
-# Resolve paths relative to the project root
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 RAW_FILE = BASE_DIR / "data" / "raw_inventory.csv"
 ISSUES_FILE = BASE_DIR / "data" / "data_quality_issues.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "cleaned_inventory.csv"
 ASSUMPTIONS_FILE = BASE_DIR / "docs" / "cleaning_assumptions.md"
 
-# Load original data and audit findings
 df = pd.read_csv(RAW_FILE)
 issues_df = pd.read_csv(ISSUES_FILE)
 
-# Preserve original data. All cleaning happens in additional columns.
+# Preserve every supplied field. Add normalized and proposed fields separately.
 df["normalized_geo"] = df["geo"].fillna("").astype(str).str.strip()
+df["normalized_geo"] = df["normalized_geo"].replace({"IN": "India", "": pd.NA})
 
-# Safe geography normalization only
-geo_mapping = {
-    "IN": "India"
-}
+# Parse only explicit geography values; broad labels remain unexpanded.
+df["normalized_country"] = pd.NA
+df["normalized_state"] = pd.NA
+df["normalized_city"] = pd.NA
+df["normalized_region"] = pd.NA
+df.loc[df["geo"].isin(["India", "IN"]), "normalized_country"] = "India"
+df.loc[df["geo"].isin(["Tamil Nadu", "Kerala"]), "normalized_state"] = df["geo"]
+df.loc[df["geo"].eq("Chennai"), "normalized_city"] = "Chennai"
+df.loc[df["geo"].eq("South India"), "normalized_region"] = "South India"
+df.loc[df["geo"].eq("Metro"), "normalized_region"] = "Metro (definition required)"
+df.loc[df["geo"].eq("AP;Telangana"), "normalized_state"] = "Andhra Pradesh; Telangana"
 
-df["normalized_geo"] = (
-    df["normalized_geo"]
-    .replace(geo_mapping)
-    .replace("", pd.NA)
-)
-
-# Keep currency unchanged. Only populate INR-normalized CPM
-# where the original currency is already INR.
-df["normalized_floor_cpm_inr"] = pd.to_numeric(
-    df["floor_cpm"], errors="coerce"
-).where(df["currency"] == "INR")
-
-df["normalized_avg_cpm_inr"] = pd.to_numeric(
-    df["avg_cpm"], errors="coerce"
-).where(df["currency"] == "INR")
-
+# No unsupported FX rate is invented.
+df["normalized_floor_cpm_inr"] = pd.to_numeric(df["floor_cpm"], errors="coerce").where(df["currency"].eq("INR"))
+df["normalized_avg_cpm_inr"] = pd.to_numeric(df["avg_cpm"], errors="coerce").where(df["currency"].eq("INR"))
 df["fx_rate_to_inr"] = pd.NA
 df["fx_rate_date"] = pd.NA
 
-# Normalize impressions to monthly estimates.
-# Daily records use an explicit 30-day assumption.
-df["normalized_est_impressions"] = pd.to_numeric(
-    df["est_impressions"], errors="coerce"
-)
-
+# Daily impressions become an explicitly labelled 30-day estimate.
+df["normalized_est_impressions"] = pd.to_numeric(df["est_impressions"], errors="coerce")
 df["normalized_impr_period"] = df["impr_period"].astype(str).str.lower()
+daily = df["normalized_impr_period"].eq("daily")
+df.loc[daily, "normalized_est_impressions"] *= 30
+df.loc[daily, "normalized_impr_period"] = "monthly"
+df["impressions_normalization_method"] = "Original monthly source value"
+df.loc[daily, "impressions_normalization_method"] = "Daily source value multiplied by 30; estimate only"
 
-daily_mask = df["normalized_impr_period"] == "daily"
-
-df.loc[daily_mask, "normalized_est_impressions"] *= 30
-df.loc[daily_mask, "normalized_impr_period"] = "monthly"
-
-df["impressions_normalization_method"] = "Original monthly value"
-
-df.loc[
-    daily_mask, "impressions_normalization_method"
-] = "Daily impressions multiplied by 30 days"
-
-# Collect issue details for every inventory row
-issue_lookup = (
-    issues_df.groupby("row_id")
-    .apply(
-        lambda group: pd.Series({
-            "issues": " | ".join(
-                group["category"].astype(str)
-                + ": "
-                + group["problem"].astype(str)
-            ),
-            "issue_count": len(group),
-            "issue_categories": list(group["category"].astype(str))
-        }),
-        include_groups=False
-    )
+# Candidate groups are review queues, not canonical identity decisions.
+candidate_groups = {
+    1: "MATCH-001", 2: "MATCH-001",
+    6: "MATCH-002", 7: "MATCH-002",
+    12: "MATCH-003", 13: "MATCH-003",
+}
+df["candidate_match_group"] = df["row_id"].map(candidate_groups).fillna("")
+df["provisional_inventory_id"] = df["row_id"].map(lambda x: f"INV-SAMPLE-ROW-{int(x):03d}")
+df["canonical_identity_status"] = df["candidate_match_group"].map(
+    lambda x: "Pending human review" if x else "Provisional; not externally verified"
 )
 
-df = df.join(issue_lookup, on="row_id")
+# Evidence-backed suggestions are separate from source values.
+df["suggested_platform_type"] = ""
+df["suggested_language"] = ""
+df["suggestion_confidence"] = ""
+df["suggestion_evidence"] = ""
+
+df.loc[df["row_id"].eq(8), "suggested_platform_type"] = "In-app / mobile app (provisional)"
+df.loc[df["row_id"].eq(8), "suggestion_confidence"] = "Medium"
+df.loc[df["row_id"].eq(8), "suggestion_evidence"] = "Google Play listing identifies Swiggy as a mobile app; confirm exact ad product and devices with publisher"
+
+df.loc[df["row_id"].eq(5), "suggested_language"] = "Tamil"
+df.loc[df["row_id"].eq(5), "suggestion_confidence"] = "High"
+df.loc[df["row_id"].eq(5), "suggestion_evidence"] = "Polimer News official About page and TRAI channel list identify Polimer News as Tamil; package-level language still needs confirmation"
+
+youth_apps = df["app_or_channel"].astype(str).str.casefold().isin(["tinder", "bumble"])
+youth_mask = youth_apps & df["package_name"].eq("Youth Pack")
+df.loc[youth_mask, "suggestion_confidence"] = "High"
+df.loc[youth_mask, "suggestion_evidence"] = "Dating-app inventory in Youth Pack: require audience eligibility, 18+ controls and brand-safety review"
+
+# Attach audit findings to source rows.
+if not issues_df.empty:
+    grouped = issues_df.groupby("row_id").agg(
+        issues=("problem", lambda s: " | ".join(map(str, s))),
+        issue_count=("problem", "size"),
+        issue_categories=("category", lambda s: list(map(str, s))),
+    )
+    df = df.join(grouped, on="row_id")
+else:
+    df["issues"] = ""
+    df["issue_count"] = 0
+    df["issue_categories"] = [[] for _ in range(len(df))]
 
 df["issues"] = df["issues"].fillna("")
 df["issue_count"] = df["issue_count"].fillna(0).astype(int)
-df["issue_categories"] = df["issue_categories"].apply(
-    lambda value: value if isinstance(value, list) else []
-)
+df["issue_categories"] = df["issue_categories"].apply(lambda x: x if isinstance(x, list) else [])
 
-# Assign inventory identity status.
-# These are investigation flags, not confirmed duplicate decisions.
-potential_duplicate_rows = {1, 2, 6, 7, 12, 13}
-distinct_product_rows = {3, 4}
-
-df["inventory_match_status"] = "Not flagged"
-
-df.loc[
-    df["row_id"].isin(potential_duplicate_rows),
-    "inventory_match_status"
-] = "Potential duplicate - verify before merging"
-
-df.loc[
-    df["row_id"].isin(distinct_product_rows),
-    "inventory_match_status"
-] = "Distinct products - keep separate"
-
-# Assign operational data quality status.
-def determine_status(row):
-    categories = row["issue_categories"]
-
-    if "Availability" in categories or "Platform mismatch" in categories:
+critical_categories = {"Availability", "Platform mismatch", "Pricing", "Currency"}
+def row_gate(row):
+    categories = set(row["issue_categories"])
+    if categories & critical_categories:
         return "Blocked - verification required"
-
-    if row["issue_count"] > 0:
+    if row["issue_count"] > 0 or row["candidate_match_group"]:
         return "Needs Review"
+    return "No automated issue detected"
 
-    return "Clean"
+df["data_quality_status"] = df.apply(row_gate, axis=1)
 
-df["data_quality_status"] = df.apply(determine_status, axis=1)
+# No row is cleared for activation without inventory-level seller and deal evidence.
+df["sellable_for_activation"] = False
+df["sellability_reason"] = "Not cleared: sample lacks complete inventory-level seller authorization, availability and deal evidence"
+df.loc[df["data_quality_status"].str.startswith("Blocked"), "sellability_reason"] = "Hold: critical data issue plus missing inventory-level authorization evidence"
 
-# Remove helper list column from final CSV.
 df = df.drop(columns=["issue_categories"])
-
-# Save cleaned data without changing the raw input.
 df.to_csv(OUTPUT_FILE, index=False)
 
-# Document cleaning decisions and assumptions.
-assumptions = """
-# Inventory Data Cleaning Assumptions
+assumptions = """# Inventory Data Cleaning Assumptions
 
-## General approach
-- The original raw_inventory.csv is preserved and never overwritten.
-- No inventory records are deleted.
-- No suspected duplicate records are merged automatically.
-- Unverified values are flagged instead of guessed.
+## Preservation and identity
+- Raw source columns are never overwritten; normalization is additive.
+- No source row is deleted or merged.
+- provisional_inventory_id is a row-level working key, not a verified canonical ID.
+- candidate_match_group groups records for human review only; it does not assert identity.
+- Canonical IDs must be assigned after stable identifiers and ownership are verified.
 
-## Currency
-- INR records retain their original CPM values in the normalized INR fields.
-- USD records retain their original currency and CPM values.
-- USD-to-INR conversion is not performed because no verified exchange
-  rate and conversion date have been established.
-- FX fields remain blank until a documented rate is available.
-
-## Geography
-- The alias IN is normalized to India.
-- Ambiguous values such as Metro, South India, and AP;Telangana
-  are preserved and require clarification.
-- Missing geography remains missing.
+## Currency and pricing
+- INR values are copied into normalized INR fields.
+- USD values remain in USD; no FX rate is invented.
+- The row 5 floor/average contradiction is not silently corrected. Hold until definitions and source values are confirmed.
+- Floor CPM and average CPM are distinct fields. A query cap must state which one it filters.
 
 ## Impressions
-- Monthly impressions remain unchanged.
-- Daily impressions are multiplied by 30 to produce an estimated
-  monthly value.
+- Daily impressions are multiplied by 30 for a monthly-equivalent estimate.
 - This is an estimate, not a verified monthly delivery commitment.
+- Original value and period remain unchanged.
 
-## Inventory identity
-- JioCinema/JioHotstar, News18 Tamil Nadu/News18 TamilNadu,
-  and ZEE5/Zee5 are treated as potential duplicate pairs.
-- They are not merged without publisher or inventory-level verification.
-- Sun TV and Sun NXT are treated as separate products despite
-  sharing a parent company.
+## Geography
+- IN is normalized to India.
+- Explicit Tamil Nadu, Kerala and Chennai values are placed in state/city fields.
+- AP;Telangana is expanded to Andhra Pradesh; Telangana but is not assigned to a city.
+- Metro and South India remain broad regions requiring definitions.
+- Missing geography remains missing.
 
-## Availability and platform
-- Zero-impression inventory is blocked pending availability verification.
-- Suspected platform mismatches are blocked pending source verification.
-- Blocking is an operational precaution, not a claim that the inventory
-  can never be sold.
+## Evidence-backed suggestions
+- Polimer News is suggested as Tamil based on its official About page and TRAI channel list. Package-level targeting still requires source confirmation.
+- Swiggy is suggested as an in-app/mobile app because its Google Play listing identifies a mobile application. This does not rule out a separate CTV product; publisher confirmation is required.
+- Both Tinder and Bumble appear in the Youth Pack. Require age eligibility and brand-safety review for both.
 
-## Status definitions
-- Clean: No issue was detected by the current audit rules.
-- Needs Review: One or more issues require investigation.
-- Blocked: Inventory should not be treated as verified sellable
-  inventory until a critical availability or platform issue is resolved.
+## Sellability
+- No row is marked sellable for activation. The sample does not establish inventory-level seller authorization, current availability, or a valid deal path.
+- A hold is an operational gate, not a claim that the publisher can never sell the inventory.
 """
+ASSUMPTIONS_FILE.write_text(assumptions, encoding="utf-8")
 
-ASSUMPTIONS_FILE.write_text(assumptions.strip(), encoding="utf-8")
-
-print("========== CLEANING COMPLETED ==========")
-print(f"Original records: {len(df)}")
-print(f"Clean records: {len(df)}")
-print("\nData quality status:")
-print(df["data_quality_status"].value_counts())
-print(f"\nCleaned dataset saved: {OUTPUT_FILE}")
-print(f"Assumptions saved: {ASSUMPTIONS_FILE}")
+print(f"Cleaned {len(df)} records; no rows merged or deleted.")
+print(df["data_quality_status"].value_counts().to_string())
+print(f"Saved: {OUTPUT_FILE}")
+print(f"Saved: {ASSUMPTIONS_FILE}")
