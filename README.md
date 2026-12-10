@@ -66,11 +66,13 @@ The audit uses a fixed date in `scripts/detect_data_issues.py` for reproducibili
 
 ```powershell
 python scripts/verify_sellers.py
+# Optional, slower: validate seller IDs against each ad system's sellers.json
+python scripts/verify_sellers.py --validate-sellers-json --timeout 5
 ```
 
-The crawler fetches configured publisher `ads.txt` and `app-ads.txt` locations, records HTTP/fetch outcomes, parses DIRECT/RESELLER declarations and checks seller IDs against the relevant `sellers.json` (Google uses its published storage URL; other ad systems are checked at `/sellers.json`). Outputs are written under `data/publisher_verification/`.
+The default run fetches configured publisher `ads.txt` and `app-ads.txt` locations, records HTTP/fetch outcomes and parses DIRECT/RESELLER declarations. It does **not** fetch `sellers.json`. Use the optional `--validate-sellers-json` flag to validate seller IDs. Each ad-system domain's `sellers.json` is fetched and indexed at most once, then reused for all declarations from that domain. Google uses its published storage URL; other ad systems are checked at `/sellers.json`. Outputs are written under `data/publisher_verification/`.
 
-**Important limitations:** The crawler is a collection and cross-checking aid, not an authorisation certificate. The Google endpoint is explicitly mapped; other ad systems use the standard `/sellers.json` path and may need a documented endpoint override. A missing or inaccessible file is not proof that a publisher has no authorised sellers. A domain-level declaration does not prove authorisation for a specific package, app, CTV device, geography or deal. Inspect the retrieved files and validate the exact inventory/deal with publisher ad operations.
+**Important limitations:** The crawler is a collection and cross-checking aid, not an authorisation certificate. The Google endpoint is explicitly mapped; other ad systems use the standard `/sellers.json` path and may need a documented endpoint override. A missing or inaccessible file is not proof that a publisher has no authorised sellers. The optional sellers.json pass may still be slow because it checks distinct ad-system domains, and some endpoints may block automated requests. A domain-level declaration does not prove authorisation for a specific package, app, CTV device, geography or deal. Inspect the retrieved files and validate the exact inventory/deal with publisher ad operations.
 
 ## Key design decisions
 
