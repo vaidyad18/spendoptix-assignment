@@ -5,7 +5,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 RAW_FILE = BASE_DIR / "data" / "raw_inventory.csv"
-ISSUES_FILE = BASE_DIR / "data_quality_issues.csv"
+ISSUES_FILE = BASE_DIR / "data" / "data_quality_issues.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "cleaned_inventory.csv"
 ASSUMPTIONS_FILE = BASE_DIR / "docs" / "cleaning_assumptions.md"
 
