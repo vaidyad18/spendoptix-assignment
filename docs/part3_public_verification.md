@@ -77,7 +77,7 @@ This is primary publisher-file evidence of a Google DIRECT declaration on the re
 
 **Seller authorisation:** The directly retrieved app-ads.txt declares Google as DIRECT. The declaration is **observed in the publisher file, but not cross-checked against Google's sellers.json** in this run. It is not proof of row 8's exact inventory-level authorisation. No RESELLER relationship was established by the Swiggy file reviewed.
 
-**Open questions:** Does the reported Google seller account apply to the exact inventory in row 8? Is there a separate CTV product? What geo and delivery environment does the offer cover?
+**Open questions:** Does the declared Google seller account apply to the exact inventory in row 8? Is there a separate CTV product? What geo and delivery environment does the offer cover?
 
 ## 3. Verification summary
 
