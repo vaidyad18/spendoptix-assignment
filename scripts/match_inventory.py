@@ -85,7 +85,7 @@ def find_match_reason(a, b):
 def main():
     if not INPUT_FILE.exists():
         raise FileNotFoundError(
-            f"Cleaned inventory not found: {INPUT_FILE}"
+            f"Raw inventory not found: {INPUT_FILE}"
         )
 
     df = pd.read_csv(INPUT_FILE)
