@@ -208,15 +208,15 @@ for _, row in df.iterrows():
     # -------------------------------------------------
 
     if (
-        row["app_or_channel"] == "Tinder"
+        str(row["app_or_channel"]).casefold() in {"tinder", "bumble"}
         and row["package_name"] == "Youth Pack"
     ):
         add_issue(
             row,
             "Brand safety",
             "High",
-            "Tinder appears in a Youth package",
-            "Add 18+ eligibility and brand-safety controls"
+            f"{row['app_or_channel']} appears in a Youth package",
+            "Apply age-eligibility, 18+ and brand-safety controls to the package"
         )
 
 # =====================================================
@@ -225,30 +225,44 @@ for _, row in df.iterrows():
 
 # -----------------------------------------------------
 # A. Potential duplicate inventory aliases
-# -----------------------------------------------------
+# Normalized-name matching is general; Jio's rebrand relationship is an
+# explicit, review-only alias because the publisher names differ.
+import re
+from itertools import combinations
 
-alias_groups = [
-    ([1, 2], "Potential JioCinema/JioHotstar inventory alias"),
-    ([6, 7], "Potential News18 Tamil Nadu naming duplicate"),
-    ([12, 13], "Potential ZEE5/Zee5 naming duplicate")
-]
+def normalize_name(value):
+    if pd.isna(value):
+        return ""
+    return re.sub(r"[^a-z0-9]", "", str(value).casefold())
 
-for row_ids, description in alias_groups:
+known_alias_groups = {
+    "jiocinema": "jio_streaming_service",
+    "jiohotstar": "jio_streaming_service",
+}
 
-    for row_id in row_ids:
+for index_a, index_b in combinations(df.index, 2):
+    a, b = df.loc[index_a], df.loc[index_b]
+    app_a = normalize_name(a["app_or_channel"])
+    app_b = normalize_name(b["app_or_channel"])
+    publisher_same = normalize_name(a["publisher"]) == normalize_name(b["publisher"])
+    alias_match = (
+        known_alias_groups.get(app_a)
+        and known_alias_groups.get(app_a) == known_alias_groups.get(app_b)
+    )
+    exact_name_match = app_a and app_a == app_b and publisher_same
 
-        row = df[df["row_id"] == row_id].iloc[0]
+    if exact_name_match or alias_match:
+        description = f"Potential inventory alias: {a['app_or_channel']} / {b['app_or_channel']}"
+        for _, row in (a, b):
+            add_issue(
+                row,
+                "Potential duplicate",
+                "High",
+                description,
+                "Verify stable app/channel identifiers, ownership and source offer before linking"
+            )
 
-        add_issue(
-            row,
-            "Potential duplicate",
-            "High",
-            description,
-            "Verify inventory identity before merging"
-        )
-
-# -----------------------------------------------------
-# B. Sun TV vs Sun NXT
+# # B. Sun TV vs Sun NXT
 # -----------------------------------------------------
 
 sun_rows = df[df["row_id"].isin([3, 4])]
