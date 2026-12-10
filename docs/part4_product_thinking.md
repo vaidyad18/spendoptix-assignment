@@ -4,14 +4,14 @@
 
 **Query:** "Tamil news on CTV in Chennai, under ₹150 CPM"
 
-The search should apply all four conditions: Tamil language, news category, CTV platform, Chennai geography, and floor CPM strictly below ₹150.
+The search should apply all five conditions: Tamil language, news category, CTV platform, Chennai geography, and floor CPM strictly below ₹150.
 
 ### Recommended Results
 
 | Rank | Inventory | Floor CPM | Decision | Reason |
 |---|---|---:|---|---|
-| 1 | News18 Tamil Nadu (Row 6) | ₹130 | Exact match | CTV inventory, Tamil language, Chennai geography, and price within budget. |
-| 2 | News18 TamilNadu (Row 7) | ₹135 | Conditional | Matches language, platform and price, but geography is listed as Tamil Nadu rather than Chennai. Potential duplicate of Row 6. |
+| 1 | News18 Tamil Nadu (Row 6) | ₹130 | Sample-data match, subject to verification | Tamil language and Chennai geography match the query. The supplied CTV classification still requires publisher-side verification. |
+| 2 | News18 TamilNadu (Row 7) | ₹135 | Conditional | Tamil language, CTV label and price match. Tamil Nadu targeting must be confirmed to include Chennai, and the potential duplicate with row 6 must be resolved. |
 
 ### Excluded Results
 
@@ -19,7 +19,7 @@ The search should apply all four conditions: Tamil language, news category, CTV 
 - **Sun TV:** Floor CPM is ₹150, which does not satisfy the strictly-below-₹150 condition. It is also listed as a linear TV channel rather than confirmed CTV inventory.
 - **Sun NXT:** Listed as OTT, not explicitly CTV inventory.
 
-The platform should never silently relax search conditions. It should clearly distinguish exact matches from conditional matches and explain why other inventory was excluded.
+The platform should never silently relax search conditions. It should clearly distinguish sample-data matches from verified inventory, conditional matches, and exclusions.
 
 ### Missing Fields Required
 
