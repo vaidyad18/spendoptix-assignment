@@ -15,7 +15,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,8 +22,8 @@ PUBLISHERS_FILE = ROOT / "config" / "publisher_domains.json"
 OUTPUT_DIR = ROOT / "data" / "publisher_verification"
 USER_AGENT = "SpendOptix-Assignment-Verification/1.0"
 
-# Google publishes its seller file at this storage URL rather than
-# https://google.com/sellers.json. Other systems can be added as verified.
+# Google publishes sellers.json at this storage URL rather than
+# https://google.com/sellers.json. Other domains use the standard /sellers.json path.
 SELLERS_JSON_URLS = {
     "google.com": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
 }
@@ -74,10 +73,10 @@ def parse_seller_lines(body: str, publisher: str, file_type: str, file_url: str)
 
 
 def validate_seller(row: dict, timeout: int):
-    url = SELLERS_JSON_URLS.get(row["ad_system_domain"])
-    if not url:
-        row["sellers_json_status"] = "No configured sellers.json URL"
-        return
+    # Google hosts sellers.json on its published storage endpoint.
+    # Other ad-system domains use the standard /sellers.json location.
+    domain = row["ad_system_domain"]
+    url = SELLERS_JSON_URLS.get(domain, "https://" + domain + "/sellers.json")
     status, final_url, body = fetch(url, timeout)
     if status != 200:
         row["sellers_json_status"] = f"Fetch failed: HTTP {status}" if status else body
