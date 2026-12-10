@@ -43,23 +43,23 @@ These should be added to the canonical data model rather than filled using unsup
 
 ## 3. Top Five Issues by Business Impact
 
-The following prioritisation considers the risk to buyer decisions, inventory reliability, and commercial execution.
+The following prioritisation considers buyer impact and quantifies the scale where the sample permits. Monthly-equivalent totals use the explicit 30-day assumption for row 3. Candidate-pair volume is only an upper-bound exposure measure because actual overlap is unknown.
 
 | Priority | Issue | Business impact |
 |---|---|---|
-| 1 | Potential duplicate inventory | Can inflate available inventory and estimated reach, resulting in inaccurate planning and possible double-counting. |
-| 2 | Platform and format mismatches | Can cause buyers to select inventory that does not meet their intended device or campaign requirements. |
-| 3 | Zero estimated impressions | May result in unavailable or non-deliverable inventory being presented as sellable. |
-| 4 | Currency inconsistency | Makes CPM comparisons unreliable and can lead to incorrect budget decisions. |
-| 5 | Pricing anomaly | A floor CPM higher than the average CPM creates uncertainty about the actual buying price and deal feasibility. |
+| 1 | Potential duplicate inventory | The three candidate pairs contain 149.9M of 321.5M monthly-equivalent record impressions (46.6%). This is an upper-bound exposure measure, not proven duplicated reach: identity and overlap still require verification. |
+| 2 | Impression-period inconsistency | Row 3's 1.1M daily figure becomes an estimated 33M over 30 days. Treating daily as monthly understates the record's monthly-equivalent volume by 31.9M. |
+| 3 | Platform and format mismatches | Swiggy is labelled CTV and GQ India is labelled CTV with a 300x250 display format. Both can mislead buyers about the actual device and placement. |
+| 4 | Currency and pricing validity | Row 2 is USD while the others are INR; row 5 has floor ₹120 above average ₹95. Both prevent reliable price comparisons until verified. |
+| 5 | Sellability / availability and brand suitability | Row 15 has zero impressions. Tinder and Bumble both sit in a Youth Pack and require age and brand-safety controls. These are inventory-eligibility gates, not cosmetic data issues. |
 
 Freshness, missing fields, language conflicts, geography inconsistencies, and brand safety are also important. They should be addressed as part of the data-quality workflow, even though they are not in the top five immediate priorities.
 
 ## 4. Cleaning Decisions and Assumptions
 
-The cleaning process follows a conservative approach: standardise what can be standardised safely, preserve original values, and flag uncertain records for review.
+The cleaning process follows a conservative approach: standardise what can be standardised safely, preserve original values, add provisional row-level IDs for workflow only, and flag uncertain records for review. No row-level ID is represented as a verified canonical publisher/app ID.
 
-1. **No destructive changes:** All 16 original rows are retained. Raw fields remain available for comparison.
+1. **No destructive changes:** All 16 original rows are retained. Raw fields remain available for comparison. Suggested corrections are stored separately with confidence and evidence notes.
 2. **Potential duplicates:** Rows 1–2, 6–7, and 12–13 are flagged as candidate matches. They are not merged without identifier-level verification.
 3. **Currency:** INR values are copied into normalised INR fields. The USD record remains unconverted because no FX rate and conversion date were supplied.
 4. **Impressions:** The daily impression figure in row 3 is converted into a 30-day estimate of 33 million. The original value and period are retained.
