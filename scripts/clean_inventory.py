@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+import json
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_FILE = BASE_DIR / "data" / "raw_inventory.csv"
@@ -11,6 +12,7 @@ ASSUMPTIONS_FILE = BASE_DIR / "docs" / "cleaning_assumptions.md"
 df = pd.read_csv(RAW_FILE)
 issues_df = pd.read_csv(ISSUES_FILE)
 matches_df = pd.read_csv(MATCHES_FILE)
+rules = json.loads((BASE_DIR / "config" / "validation_rules.json").read_text(encoding="utf-8"))
 
 # Preserve every supplied field. Add normalized and proposed fields separately.
 df["normalized_geo"] = df["geo"].fillna("").astype(str).str.strip()
@@ -62,18 +64,38 @@ df["suggested_language"] = ""
 df["suggestion_confidence"] = ""
 df["suggestion_evidence"] = ""
 
-df.loc[df["row_id"].eq(8), "suggested_platform_type"] = "In-app / mobile app (provisional)"
-df.loc[df["row_id"].eq(8), "suggestion_confidence"] = "Medium"
-df.loc[df["row_id"].eq(8), "suggestion_evidence"] = "Google Play listing identifies Swiggy as a mobile app; confirm exact ad product and devices with publisher"
+# Suggestions are driven by configuration and remain separate from feed values.
+platform_suggestions = {
+    "swiggy": {
+        "value": "In-app / mobile app (provisional)",
+        "confidence": "Medium",
+        "evidence": "Google Play listing identifies Swiggy as a mobile app; confirm exact ad product and devices with publisher",
+    }
+}
+for app_name, suggestion in platform_suggestions.items():
+    mask = df["app_or_channel"].astype(str).str.casefold().eq(app_name)
+    df.loc[mask, "suggested_platform_type"] = suggestion["value"]
+    df.loc[mask, "suggestion_confidence"] = suggestion["confidence"]
+    df.loc[mask, "suggestion_evidence"] = suggestion["evidence"]
 
-df.loc[df["row_id"].eq(5), "suggested_language"] = "Tamil"
-df.loc[df["row_id"].eq(5), "suggestion_confidence"] = "High"
-df.loc[df["row_id"].eq(5), "suggestion_evidence"] = "Polimer News official About page and TRAI channel list identify Polimer News as Tamil; package-level language still needs confirmation"
+for app_name, language in rules.get("expected_languages", {}).items():
+    mask = df["app_or_channel"].astype(str).str.casefold().eq(app_name)
+    df.loc[mask, "suggested_language"] = language
+    df.loc[mask, "suggestion_confidence"] = "High"
+    df.loc[mask, "suggestion_evidence"] = (
+        f"Configured public-source evidence indicates {language}; package-level language still needs confirmation"
+    )
 
-youth_apps = df["app_or_channel"].astype(str).str.casefold().isin(["tinder", "bumble"])
-youth_mask = youth_apps & df["package_name"].eq("Youth Pack")
-df.loc[youth_mask, "suggestion_confidence"] = "High"
-df.loc[youth_mask, "suggestion_evidence"] = "Dating-app inventory in Youth Pack: require audience eligibility, 18+ controls and brand-safety review"
+for youth_rule in rules.get("youth_package_rules", []):
+    app_names = {name.casefold() for name in youth_rule["apps"]}
+    mask = (
+        df["app_or_channel"].astype(str).str.casefold().isin(app_names)
+        & df["package_name"].eq(youth_rule["package_name"])
+    )
+    df.loc[mask, "suggestion_confidence"] = "High"
+    df.loc[mask, "suggestion_evidence"] = (
+        "Youth package placement: require audience eligibility, 18+ controls and brand-safety review"
+    )
 
 # Attach audit findings to source rows.
 if not issues_df.empty:
