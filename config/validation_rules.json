@@ -6,6 +6,16 @@
   "expected_languages": {
     "polimer news": "Tamil"
   },
+  "language_evidence": {
+    "polimer news": "https://www.polimernews.com/about-us | https://www.trai.gov.in/sites/default/files/2026-04/List%20of%20FTA%20channels%20%28Other%20than%20pay%20channel%20reported%20to%20TRAI%20by%20broadcasters%29%20as%20on%2031.03.2026.pdf"
+  },
+  "suggested_attributes": {
+    "swiggy": {
+      "suggested_platform_type": "In-app / mobile app (provisional)",
+      "confidence": "Medium",
+      "evidence": "Google Play listing identifies Swiggy as a mobile app; confirm exact ad product and devices with publisher."
+    }
+  },
   "distinct_products": [
     {
       "publisher": "Sun TV Network",
