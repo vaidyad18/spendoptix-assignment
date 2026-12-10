@@ -1,28 +1,29 @@
 row_id,category,severity,problem,recommendation
-1,Freshness,High,Data is 403 days old,Request a fresh source update
-2,Currency,Critical,CPM is denominated in USD,Normalize currency using a documented exchange rate and date
-2,Geography normalization,Medium,Geography contains non-canonical aliases: IN,Map aliases to canonical geographic names
-3,Impressions,High,Impressions are reported daily instead of monthly,Normalize to monthly using a documented assumption
-4,Geography ambiguity,Medium,Geography lacks precise targeting definition: South India,Define geographic hierarchy and targeting boundaries
-5,Pricing,Critical,Floor CPM exceeds average CPM,Verify floor and average CPM with the source
-5,Language,High,Polimer News is listed as Telugu,Verify language against publisher information
-8,Completeness,High,Geography is missing,Verify targeting geography with the source
-8,Platform mismatch,Critical,Swiggy is classified as CTV,Verify app inventory and correct platform classification
-10,Geography ambiguity,Medium,Geography lacks precise targeting definition: Metro,Define geographic hierarchy and targeting boundaries
-10,Freshness,High,Data is 102 days old,Request a fresh source update
-10,Brand safety,High,Tinder appears in a Youth package,Add 18+ eligibility and brand-safety controls
-11,Platform mismatch,Critical,Display format is classified as CTV,Verify actual delivery environment and format
-13,Completeness,High,Average CPM is missing,Request missing pricing data
-14,Geography normalization,Medium,Geography contains non-canonical aliases: AP;Telangana,Map aliases to canonical geographic names
-15,Availability,Critical,Estimated impressions are zero,Verify inventory availability before listing as sellable
-16,Geography ambiguity,Medium,Geography lacks precise targeting definition: Metro,Define geographic hierarchy and targeting boundaries
-1,Potential duplicate,High,Potential JioCinema/JioHotstar inventory alias,Verify inventory identity before merging
-2,Potential duplicate,High,Potential JioCinema/JioHotstar inventory alias,Verify inventory identity before merging
-6,Potential duplicate,High,Potential News18 Tamil Nadu naming duplicate,Verify inventory identity before merging
-7,Potential duplicate,High,Potential News18 Tamil Nadu naming duplicate,Verify inventory identity before merging
-12,Potential duplicate,High,Potential ZEE5/Zee5 naming duplicate,Verify inventory identity before merging
-13,Potential duplicate,High,Potential ZEE5/Zee5 naming duplicate,Verify inventory identity before merging
-3,Inventory identity,High,Sun TV and Sun NXT share a parent company but represent different products,Keep separate inventory IDs and verify publisher/platform metadata
-4,Inventory identity,High,Sun TV and Sun NXT share a parent company but represent different products,Keep separate inventory IDs and verify publisher/platform metadata
-12,Attribute conflict,High,Potentially identical ZEE5 inventory has conflicting language coverage,Verify language availability with publisher or source
-13,Attribute conflict,High,Potentially identical ZEE5 inventory has conflicting language coverage,Verify language availability with publisher or source
+"1","Freshness","High","Data is 403 days old","Request a fresh source update"
+"1","Potential duplicate","High","Potential inventory alias: JioCinema / JioHotstar","Verify stable app/channel identifiers, ownership and source offer before linking"
+"2","Currency","Critical","CPM is denominated in USD","Normalize currency using a documented exchange rate and date"
+"2","Geography normalization","Medium","Geography contains non-canonical aliases: IN","Map aliases to canonical geographic names"
+"2","Potential duplicate","High","Potential inventory alias: JioCinema / JioHotstar","Verify stable app/channel identifiers, ownership and source offer before linking"
+"3","Impressions","High","Impressions are reported daily instead of monthly","Normalize to monthly using a documented assumption"
+"3","Inventory identity","High","Sun TV and Sun NXT share a parent company but represent different products","Keep separate inventory IDs and verify publisher/platform metadata"
+"4","Geography ambiguity","Medium","Geography lacks precise targeting definition: South India","Define geographic hierarchy and targeting boundaries"
+"4","Inventory identity","High","Sun TV and Sun NXT share a parent company but represent different products","Keep separate inventory IDs and verify publisher/platform metadata"
+"5","Pricing","Critical","Floor CPM exceeds average CPM","Verify floor and average CPM with the source"
+"5","Language","High","Polimer News is listed as Telugu","Verify language against official publisher information; public evidence identifies the channel as Tamil"
+"6","Potential duplicate","High","Potential inventory alias: News18 Tamil Nadu / News18 TamilNadu","Verify stable app/channel identifiers, ownership and source offer before linking"
+"7","Potential duplicate","High","Potential inventory alias: News18 Tamil Nadu / News18 TamilNadu","Verify stable app/channel identifiers, ownership and source offer before linking"
+"8","Completeness","High","Geography is missing","Verify targeting geography with the source"
+"8","Platform mismatch","Critical","Swiggy is classified as CTV","Verify app inventory and correct platform classification"
+"10","Geography ambiguity","Medium","Geography lacks precise targeting definition: Metro","Define geographic hierarchy and targeting boundaries"
+"10","Freshness","High","Data is 102 days old","Request a fresh source update"
+"10","Brand safety","High","Tinder appears in a Youth package","Apply age-eligibility, 18+ and brand-safety controls to the package"
+"11","Platform mismatch","Critical","Display format is classified as CTV","Verify actual delivery environment and format"
+"12","Potential duplicate","High","Potential inventory alias: ZEE5 / Zee5","Verify stable app/channel identifiers, ownership and source offer before linking"
+"12","Attribute conflict","High","Potentially identical ZEE5 inventory has conflicting language coverage","Verify language availability with publisher or source"
+"13","Completeness","High","Average CPM is missing","Request missing pricing data"
+"13","Potential duplicate","High","Potential inventory alias: ZEE5 / Zee5","Verify stable app/channel identifiers, ownership and source offer before linking"
+"13","Attribute conflict","High","Potentially identical ZEE5 inventory has conflicting language coverage","Verify language availability with publisher or source"
+"14","Geography normalization","Medium","Geography contains non-canonical aliases: AP;Telangana","Map aliases to canonical geographic names"
+"15","Availability","Critical","Estimated impressions are zero","Verify inventory availability before listing as sellable"
+"16","Geography ambiguity","Medium","Geography lacks precise targeting definition: Metro","Define geographic hierarchy and targeting boundaries"
+"16","Brand safety","High","Bumble appears in a Youth package","Apply age-eligibility, 18+ and brand-safety controls to the package"
