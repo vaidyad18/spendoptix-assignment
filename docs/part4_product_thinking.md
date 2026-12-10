@@ -20,7 +20,7 @@ Polimer is not silently corrected in the source data. The suggested Tamil value 
 
 Neither News18 row qualifies: their average CPMs are ₹165 and ₹170. Polimer's listed average is ₹95, but its floor is ₹120 and the two values contradict the normal floor/average relationship. It must not be presented as a reliable under-₹150 offer until the source confirms both values.
 
-Sun TV is excluded because its floor is exactly ₹150, not strictly below ₹150, and its linear-TV versus CTV classification is unresolved. Sun NXT is an OTT service, not explicitly confirmed as CTV inventory. The search should not silently relax any condition.
+Sun TV is excluded because its floor is exactly ₹150, not strictly below ₹150, and its linear-TV versus CTV classification is unresolved. Sun NXT is an OTT service, not explicitly confirmed as CTV inventory. aha (Row 14) is listed as OTT and its AP/Telangana targeting does not establish Chennai coverage. The search should not silently relax any condition.
 
 ### Missing fields required
 
