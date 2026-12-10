@@ -72,7 +72,7 @@ The cleaning process follows a conservative approach: standardise what can be st
 
 - **Clean:** No detected issue requiring further review.
 - **Needs Review:** One or more data issues require confirmation or correction.
-- **Blocked - verification required:** The record has a critical availability or classification issue and should not be presented as confirmed, planner-ready inventory.
+- **Blocked - verification required:** The record has a critical availability, platform, currency, or pricing issue and should not be presented as confirmed, planner-ready inventory.
 
 ## 5. Audit Limitations
 
