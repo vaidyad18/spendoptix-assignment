@@ -1,44 +1,19 @@
 # SpendOptix | Inventory Data Quality & Product Thinking
 
-A data-quality audit and product proposal for SpendOptix's inventory discovery platform, developed as part of the Junior Product Manager (Builder) take-home assignment.
+A reproducible data-quality audit, publisher verification workflow and product proposal for the Junior Product Manager (Builder) take-home assignment.
 
-## Project Overview
-
-The project focuses on improving the reliability of advertising inventory data before it is exposed to media planners.
-
-It includes:
-- Automated inventory data auditing.
-- Data-quality issue detection and prioritisation.
-- Conservative data cleaning and normalisation.
-- Potential duplicate inventory detection.
-- A proposed canonical inventory data model.
-- Public publisher and inventory verification.
-- Product recommendations for inventory discovery.
-
-## Tech Stack
-
-- Python
-- Pandas
-- CSV
-- Markdown
-
-## Project Structure
+## Project structure
 
 ```text
 spendoptix-assignment/
-│
+├── config/
+│   └── publisher_domains.json
 ├── data/
 │   ├── raw_inventory.csv
 │   ├── cleaned_inventory.csv
 │   ├── data_quality_issues.csv
-│   └── inventory_match_candidates.csv
-│
-├── scripts/
-│   ├── audit_inventory.py
-│   ├── detect_data_issues.py
-│   ├── clean_inventory.py
-│   └── match_inventory.py
-│
+│   ├── inventory_match_candidates.csv
+│   └── publisher_verification/       # created by seller crawler
 ├── docs/
 │   ├── final_submission.md
 │   ├── part1_data_diagnosis.md
@@ -47,68 +22,84 @@ spendoptix-assignment/
 │   ├── part4_product_thinking.md
 │   ├── matching_poc.md
 │   └── cleaning_assumptions.md
-│
+├── scripts/
+│   ├── audit_inventory.py
+│   ├── detect_data_issues.py
+│   ├── clean_inventory.py
+│   ├── match_inventory.py
+│   └── verify_sellers.py
+├── requirements.txt
 └── README.md
 ```
 
 ## Setup
 
-Clone the repository:
+Use Python 3.12 or later. On Windows, explicitly select the same interpreter for installation and execution:
 
-```bash
-git clone https://github.com/vaidyad18/spendoptix-assignment.git
-cd spendoptix-assignment
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Install dependencies:
+## Run the data workflow
 
-```bash
-pip install pandas
-```
+Run from the repository root, in this order:
 
-## Running the Scripts
-
-Run the scripts from the project root in the following order:
-
-```bash
+```powershell
 python scripts/audit_inventory.py
 python scripts/detect_data_issues.py
 python scripts/clean_inventory.py
 python scripts/match_inventory.py
 ```
 
-The scripts analyse the raw inventory dataset and generate audit findings, cleaned inventory data, and potential duplicate-match candidates.
+Generated outputs:
+- `data/data_quality_issues.csv`
+- `data/cleaned_inventory.csv`
+- `data/inventory_match_candidates.csv`
+- `docs/cleaning_assumptions.md`
 
-**Note:** Generated output paths should point to the `data/` directory. Check the output path configuration in each script before execution.
+The audit uses a fixed date in `scripts/detect_data_issues.py` for reproducibility. Update it deliberately when rerunning the audit for a different assessment date.
 
-## Key Design Decisions
+## Run publisher seller-file verification
 
-1. Original source records are preserved.
-2. Potential duplicates are flagged rather than automatically merged.
-3. Currency conversion is not performed without a documented exchange rate and date.
-4. Impression periods are normalised while retaining original values.
-5. Ambiguous inventory attributes require verification.
-6. Matching scores are heuristic signals, not probabilities.
+```powershell
+python scripts/verify_sellers.py
+```
+
+The crawler fetches configured publisher `ads.txt` and `app-ads.txt` locations, records HTTP/fetch outcomes, parses DIRECT/RESELLER declarations and checks Google seller IDs against Google's sellers.json. Outputs are written under `data/publisher_verification/`.
+
+**Important limitations:** The crawler is a collection and cross-checking aid, not an authorisation certificate. Only Google has a sellers.json endpoint configured in this POC. A missing or inaccessible file is not proof that a publisher has no authorised sellers. A domain-level declaration does not prove authorisation for a specific package, app, CTV device, geography or deal. Inspect the retrieved files and validate the exact inventory/deal with publisher ad operations.
+
+## Key design decisions
+
+1. Preserve all original source rows and values.
+2. Keep proposed corrections separate from source data, with evidence and confidence.
+3. Do not auto-merge potential duplicate records.
+4. Do not invent FX rates or infer missing geography.
+5. Treat daily-to-monthly impressions as an estimate, not a delivery commitment.
+6. Keep source-offer pricing and impressions separate to avoid double-counting overlapping supply.
+7. Do not mark an offer sellable without inventory-level authorisation, availability and deal evidence.
 
 ## Documentation
 
-| Document | Description |
+| Document | Purpose |
 |---|---|
-| `final_submission.md` | Main assignment response |
-| `part1_data_diagnosis.md` | Data-quality findings and prioritisation |
-| `canonical_model.md` | Proposed entities, relationships, and matching strategy |
-| `part3_public_verification.md` | Public publisher verification |
-| `part4_product_thinking.md` | Search experience and product recommendations |
-| `matching_poc.md` | Duplicate matching POC methodology |
-| `cleaning_assumptions.md` | Cleaning rules and assumptions |
+| `docs/final_submission.md` | Main Builder submission |
+| `docs/part1_data_diagnosis.md` | Data-quality findings and impact ranking |
+| `docs/canonical_model.md` | Entities, relationships, matching and metrics |
+| `docs/part3_public_verification.md` | Publisher identity and seller evidence |
+| `docs/part4_product_thinking.md` | Search result, partner questions and first feature |
+| `docs/matching_poc.md` | Matching method and limitations |
+| `docs/cleaning_assumptions.md` | Cleaning rules and assumptions |
 
 ## Limitations
 
-- The dataset is a synthetic sample of 16 records.
-- Duplicate matches require human verification.
-- Matching scores are heuristic and not statistically calibrated.
-- Public publisher information does not independently prove inventory-level authorisation.
-- Production deployment would require stable inventory identifiers, verified supply relationships, and ongoing data-quality monitoring.
+- The supplied dataset is synthetic and contains 16 records.
+- Candidate matches are not confirmed duplicates.
+- Matching scores are heuristics, not probabilities.
+- Public identity evidence and seller declarations do not prove inventory-level authorisation.
+- Production use requires stable external identifiers, verified seller/deal paths, refreshed availability and source provenance.
 
 ## Author
 
