@@ -1,0 +1,4 @@
+row_id_1,row_id_2,publisher_1,publisher_2,app_1,app_2,source_1,source_2,match_reason,heuristic_match_score,attribute_conflicts,review_status,recommended_action
+1,2,Viacom18,JioStar,JioCinema,JioHotstar,CuratorA,CuratorB,Known alias relationship requiring verification,0.8,language: 'Hindi' vs 'Hindi;English' | geo: 'India' vs 'IN' | publisher: 'Viacom18' vs 'JioStar',Pending human review,Verify identifiers and ownership before linking
+6,7,Network18,Network18,News18 Tamil Nadu,News18 TamilNadu,Direct,CuratorA,Exact normalized app name and publisher,0.95,geo: 'Chennai' vs 'Tamil Nadu',Pending human review,Verify identifiers and ownership before linking
+12,13,Zee Entertainment,Zee Entertainment,ZEE5,Zee5,Direct,CuratorA,Exact normalized app name and publisher,0.95,language: 'Hindi;Tamil;Telugu' vs 'Hindi',Pending human review,Verify identifiers and ownership before linking
