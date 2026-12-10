@@ -57,7 +57,7 @@ It writes fetch results and parsed seller declarations under `data/publisher_ver
 
 **What the sample may get wrong:** Sun TV and Sun NXT are different products under the same publisher. They should not share one inventory ID merely because the parent is the same. Sun TV's sample CTV label needs clarification: a linear channel is not automatically programmatic CTV app inventory. Sun NXT's support for connected-TV devices does not, by itself, prove that the sample's OTT offer is available as CTV advertising.
 
-**Seller authorisation:** I did not establish a current, primary-source Sun NXT app-ads.txt declaration or a seller declaration specific to Sun TV's CTV inventory. No SSP is labelled verified.
+**Seller authorisation:** The configured sunnxt.com app-ads.txt was retrieved successfully and contains domain-level seller declarations. Those declarations do not establish seller authorisation for a specific Sun NXT app placement or Sun TV CTV inventory, and seller IDs were not cross-checked against sellers.json in this run. No SSP is labelled verified for the sample offers.
 
 **Open questions:** Separate seller relationships for Sun NXT mobile and CTV, and whether row 3 describes linear TV or a programmatic CTV product.
 
