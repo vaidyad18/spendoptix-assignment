@@ -116,7 +116,7 @@ def row_gate(row):
         return "Blocked - verification required"
     if row["issue_count"] > 0 or row["candidate_match_group"]:
         return "Needs Review"
-    return "No automated issue detected"
+    return "Clean"
 
 df["data_quality_status"] = df.apply(row_gate, axis=1)
 
