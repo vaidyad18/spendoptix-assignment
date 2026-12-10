@@ -1,6 +1,10 @@
+from pathlib import Path
 import pandas as pd
 
-df = pd.read_csv("data/raw_inventory.csv")
+BASE_DIR = Path(__file__).resolve().parent.parent
+INPUT_FILE = BASE_DIR / "data" / "raw_inventory.csv"
+
+df = pd.read_csv(INPUT_FILE)
 
 print("\n========== DATASET OVERVIEW ==========")
 print("Total rows:", len(df))
