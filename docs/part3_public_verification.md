@@ -64,17 +64,18 @@ It writes fetch results and parsed seller declarations under `data/publisher_ver
 ### D. Swiggy
 
 **Sample record:** Row 8  
-**Public identity evidence:** The Google Play listing identifies Swiggy Limited as the developer of the Swiggy mobile application. A third-party AppRankTrends monitor reports one declaration from `swiggy.com/app-ads.txt`:
+**Public identity evidence:** The Google Play listing identifies Swiggy Limited as the developer of the Swiggy mobile application. The crawler directly retrieved `https://www.swiggy.com/app-ads.txt` with HTTP 200. The file contains:
 
 ```
-google.com, pub-2814910563621907, DIRECT
+OWNERDOMAIN=swiggy.com
+google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0
 ```
 
-The third-party page displays a check date of 6 December 2026. This is secondary crawl evidence, not a direct retrieval by me from Swiggy's origin.
+This is primary publisher-file evidence of a Google DIRECT declaration on the retrieved domain. The seller ID was not cross-checked against Google's sellers.json in the committed collection run, and the declaration does not prove that it applies to row 8's exact inventory or CTV label.
 
 **What the sample may get wrong:** The sample labels Swiggy as CTV. The app-store listing supports the existence of a mobile app, so the row should be held for clarification and a provisional in-app suggestion can be recorded separately. This does not prove that Swiggy has no separate CTV product. Geography is missing.
 
-**Seller authorisation:** The third-party monitor reports Google as DIRECT. I have not independently confirmed the current origin file or matched the publisher ID against Google's sellers.json. Therefore this is **reported, not verified**. No RESELLER relationship was established by the evidence reviewed.
+**Seller authorisation:** The directly retrieved app-ads.txt declares Google as DIRECT. The declaration is **observed in the publisher file, but not cross-checked against Google's sellers.json** in this run. It is not proof of row 8's exact inventory-level authorisation. No RESELLER relationship was established by the Swiggy file reviewed.
 
 **Open questions:** Does the reported Google seller account apply to the exact inventory in row 8? Is there a separate CTV product? What geo and delivery environment does the offer cover?
 
@@ -85,7 +86,7 @@ The third-party page displays a check date of 6 December 2026. This is secondary
 | ZEE5 | App operator identified as Z5X Global FZ-LLC; smart-TV support listed | No primary seller declaration validated | Partially verified identity; seller path unverified |
 | Network18 | News18 Tamil Nadu identified as a regional TV channel | No seller declaration validated for this CTV inventory | Partially verified identity; CTV/seller path unverified |
 | Sun TV Network | Sun TV channel and Sun NXT OTT app are distinct products | No primary seller declaration validated | Partially verified identity; seller path unverified |
-| Swiggy | Swiggy Limited identified as mobile-app developer | Google DIRECT account reported by third-party monitor; not independently matched to sellers.json | Partially verified; reported seller evidence only |
+| Swiggy | Swiggy Limited identified as mobile-app developer | Publisher app-ads.txt directly retrieved; Google DIRECT declaration observed, not matched to sellers.json | Partially verified; domain-level declaration only |
 
 **Important:** This review does not establish a definitive authorised SSP list for any of the four sample offers. It would be misleading to invent seller names or label an unverified seller relationship as DIRECT/RESELLER. The crawler makes the retrieval and validation step reproducible; its generated results must be inspected before making stronger claims.
 
@@ -101,7 +102,7 @@ The third-party page displays a check date of 6 December 2026. This is secondary
 - [Sun NXT official website](https://www.sunnxt.com/)
 - [Swiggy Google Play listing](https://play.google.com/store/apps/details?id=in.swiggy.android)
 - [Swiggy app-ads.txt](https://swiggy.com/app-ads.txt)
-- [AppRankTrends third-party Swiggy app-ads.txt monitor](https://appranktrends.com/en/app/android/in.swiggy.android?country=in) — reports a Google DIRECT declaration; checked 6 December 2026.
+- [Swiggy app-ads.txt](https://swiggy.com/app-ads.txt) — retrieved directly by the crawler; contains a Google DIRECT declaration.
 - [Polimer News official About page](https://www.polimernews.com/about-us) — identifies Polimer News as a Tamil news channel.
 - [TRAI FTA channel list (31 March 2026)](https://www.trai.gov.in/sites/default/files/2026-04/List%20of%20FTA%20channels%20%28Other%20than%20pay%20channel%20reported%20to%20TRAI%20by%20broadcasters%29%20as%20on%2031.03.2026.pdf) — lists Polimer News as Tamil.
 - [Google ads.txt/app-ads.txt guidance](https://support.google.com/admanager/answer/7441288)
