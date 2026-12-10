@@ -20,7 +20,7 @@ I added `scripts/verify_sellers.py` to fetch publisher ads.txt/app-ads.txt files
 python scripts/verify_sellers.py
 ```
 
-It writes fetch results and parsed seller declarations under `data/publisher_verification/`. The crawler is a reproducible collection aid, not an authorisation certification. It currently has a configured sellers.json endpoint for Google only; other ad systems are reported as not configured and need their own official endpoint. A 404, blocked request, or missing file is recorded as unavailable, not proof that the publisher has no authorised partners.
+It writes fetch results and parsed seller declarations under `data/publisher_verification/`. The crawler is a reproducible collection aid, not an authorisation certification. Google uses its published sellers.json storage endpoint; for other ad-system domains the crawler tries the standard /sellers.json path. Some providers may require a documented endpoint override. A 404, blocked request, or missing file is recorded as unavailable, not proof that the publisher has no authorised partners.
 
 ## 2. Publisher findings
 
