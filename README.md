@@ -7,7 +7,8 @@ A reproducible data-quality audit, publisher verification workflow and product p
 ```text
 spendoptix-assignment/
 ├── config/
-│   └── publisher_domains.json
+│   ├── publisher_domains.json
+│   └── validation_rules.json
 ├── data/
 │   ├── raw_inventory.csv
 │   ├── cleaned_inventory.csv
@@ -67,9 +68,9 @@ The audit uses a fixed date in `scripts/detect_data_issues.py` for reproducibili
 python scripts/verify_sellers.py
 ```
 
-The crawler fetches configured publisher `ads.txt` and `app-ads.txt` locations, records HTTP/fetch outcomes, parses DIRECT/RESELLER declarations and checks Google seller IDs against Google's sellers.json. Outputs are written under `data/publisher_verification/`.
+The crawler fetches configured publisher `ads.txt` and `app-ads.txt` locations, records HTTP/fetch outcomes, parses DIRECT/RESELLER declarations and checks seller IDs against the relevant `sellers.json` (Google uses its published storage URL; other ad systems are checked at `/sellers.json`). Outputs are written under `data/publisher_verification/`.
 
-**Important limitations:** The crawler is a collection and cross-checking aid, not an authorisation certificate. Only Google has a sellers.json endpoint configured in this POC. A missing or inaccessible file is not proof that a publisher has no authorised sellers. A domain-level declaration does not prove authorisation for a specific package, app, CTV device, geography or deal. Inspect the retrieved files and validate the exact inventory/deal with publisher ad operations.
+**Important limitations:** The crawler is a collection and cross-checking aid, not an authorisation certificate. The Google endpoint is explicitly mapped; other ad systems use the standard `/sellers.json` path and may need a documented endpoint override. A missing or inaccessible file is not proof that a publisher has no authorised sellers. A domain-level declaration does not prove authorisation for a specific package, app, CTV device, geography or deal. Inspect the retrieved files and validate the exact inventory/deal with publisher ad operations.
 
 ## Key design decisions
 
