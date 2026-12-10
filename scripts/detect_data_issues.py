@@ -120,17 +120,17 @@ for index_a, index_b in combinations(df.index, 2):
 
     if alias_match or exact_match:
         label = f"{a['app_or_channel']} / {b['app_or_channel']}"
-        for _, row in (a, b):
+        for row in (a, b):
             add_issue(row, "Potential duplicate", "High",
-                      f"Potential inventory alias: {label}",
-                      "Verify stable app/channel identifiers, ownership and source offer before linking")
+                    f"Potential inventory alias: {label}",
+                    "Verify stable app/channel identifiers, ownership and source offer before linking")
 
         # Attribute conflicts are only generated for exact-name/same-publisher matches.
         if exact_match and normalize_name(a["language"]) != normalize_name(b["language"]):
-            for _, row in (a, b):
+            for row in (a, b):
                 add_issue(row, "Attribute conflict", "High",
-                          f"Potentially identical inventory has conflicting language coverage: {label}",
-                          "Verify language availability with publisher or source")
+                        f"Potentially identical inventory has conflicting language coverage: {label}",
+                        "Verify language availability with publisher or source")
 
 
 # Distinct products under one publisher must not be merged merely because ownership matches.

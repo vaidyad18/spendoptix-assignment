@@ -1,45 +1,35 @@
 # Inventory Data Cleaning Assumptions
 
-## General approach
-- The original raw_inventory.csv is preserved and never overwritten.
-- No inventory records are deleted.
-- No suspected duplicate records are merged automatically.
-- Unverified values are flagged instead of guessed.
+## Preservation and identity
+- Raw source columns are never overwritten; normalization is additive.
+- No source row is deleted or merged.
+- provisional_inventory_id is a row-level working key, not a verified canonical ID.
+- candidate_match_group groups records for human review only; it does not assert identity.
+- Canonical IDs must be assigned after stable identifiers and ownership are verified.
 
-## Currency
-- INR records retain their original CPM values in the normalized INR fields.
-- USD records retain their original currency and CPM values.
-- USD-to-INR conversion is not performed because no verified exchange
-  rate and conversion date have been established.
-- FX fields remain blank until a documented rate is available.
-
-## Geography
-- The alias IN is normalized to India.
-- Ambiguous values such as Metro, South India, and AP;Telangana
-  are preserved and require clarification.
-- Missing geography remains missing.
+## Currency and pricing
+- INR values are copied into normalized INR fields.
+- USD values remain in USD; no FX rate is invented.
+- The row 5 floor/average contradiction is not silently corrected. Hold until definitions and source values are confirmed.
+- Floor CPM and average CPM are distinct fields. A query cap must state which one it filters.
 
 ## Impressions
-- Monthly impressions remain unchanged.
-- Daily impressions are multiplied by 30 to produce an estimated
-  monthly value.
+- Daily impressions are multiplied by 30 for a monthly-equivalent estimate.
 - This is an estimate, not a verified monthly delivery commitment.
+- Original value and period remain unchanged.
 
-## Inventory identity
-- JioCinema/JioHotstar, News18 Tamil Nadu/News18 TamilNadu,
-  and ZEE5/Zee5 are treated as potential duplicate pairs.
-- They are not merged without publisher or inventory-level verification.
-- Sun TV and Sun NXT are treated as separate products despite
-  sharing a parent company.
+## Geography
+- IN is normalized to India.
+- Explicit Tamil Nadu, Kerala and Chennai values are placed in state/city fields.
+- AP;Telangana is expanded to Andhra Pradesh; Telangana but is not assigned to a city.
+- Metro and South India remain broad regions requiring definitions.
+- Missing geography remains missing.
 
-## Availability and platform
-- Zero-impression inventory is blocked pending availability verification.
-- Suspected platform mismatches are blocked pending source verification.
-- Blocking is an operational precaution, not a claim that the inventory
-  can never be sold.
+## Evidence-backed suggestions
+- Polimer News is suggested as Tamil based on its official About page and TRAI channel list. Package-level targeting still requires source confirmation.
+- Swiggy is suggested as an in-app/mobile app because its Google Play listing identifies a mobile application. This does not rule out a separate CTV product; publisher confirmation is required.
+- Both Tinder and Bumble appear in the Youth Pack. Require age eligibility and brand-safety review for both.
 
-## Status definitions
-- Clean: No issue was detected by the current audit rules.
-- Needs Review: One or more issues require investigation.
-- Blocked: Inventory should not be treated as verified sellable
-  inventory until a critical availability or platform issue is resolved.
+## Sellability
+- No row is marked sellable for activation. The sample does not establish inventory-level seller authorization, current availability, or a valid deal path.
+- A hold is an operational gate, not a claim that the publisher can never sell the inventory.
