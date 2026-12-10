@@ -1,0 +1,27 @@
+{
+  "known_alias_groups": {
+    "jiocinema": "jio_streaming_service",
+    "jiohotstar": "jio_streaming_service"
+  },
+  "expected_languages": {
+    "polimer news": "Tamil"
+  },
+  "distinct_products": [
+    {
+      "publisher": "Sun TV Network",
+      "apps": [
+        "Sun TV",
+        "Sun NXT"
+      ]
+    }
+  ],
+  "youth_package_rules": [
+    {
+      "package_name": "Youth Pack",
+      "apps": [
+        "Tinder",
+        "Bumble"
+      ]
+    }
+  ]
+}
