@@ -14,10 +14,13 @@ For each publisher I separate four questions:
 
 A publisher or app-store listing can verify identity and supported devices, but it does not establish programmatic seller authorisation. An ads.txt/app-ads.txt declaration identifies a seller relationship for a domain/app; sellers.json helps identify the seller account. Neither alone proves that a particular package, geography, CTV device, deal ID, or campaign is available.
 
-I added `scripts/verify_sellers.py` to fetch publisher ads.txt/app-ads.txt files, parse seller declarations, and check Google seller IDs against Google's published sellers.json. Run it from the repository root:
+I added `scripts/verify_sellers.py` to fetch publisher ads.txt/app-ads.txt files and parse seller declarations. Its default mode is collection-only. The optional `--validate-sellers-json` flag checks seller IDs against sellers.json, fetching each distinct ad-system domain once. Run it from the repository root:
 
 ```bash
 python scripts/verify_sellers.py
+
+# Optional seller-ID cross-check (may take longer)
+python scripts/verify_sellers.py --validate-sellers-json --timeout 5
 ```
 
 It writes fetch results and parsed seller declarations under `data/publisher_verification/`. The crawler is a reproducible collection aid, not an authorisation certification. Google uses its published sellers.json storage endpoint; for other ad-system domains the crawler tries the standard /sellers.json path. Some providers may require a documented endpoint override. A 404, blocked request, or missing file is recorded as unavailable, not proof that the publisher has no authorised partners.
