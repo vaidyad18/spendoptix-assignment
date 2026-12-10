@@ -49,8 +49,8 @@ Run from the repository root, in this order:
 ```powershell
 python scripts/audit_inventory.py
 python scripts/detect_data_issues.py
-python scripts/clean_inventory.py
 python scripts/match_inventory.py
+python scripts/clean_inventory.py
 ```
 
 Generated outputs:
@@ -59,7 +59,7 @@ Generated outputs:
 - `data/inventory_match_candidates.csv`
 - `docs/cleaning_assumptions.md`
 
-The audit uses a fixed date in `scripts/detect_data_issues.py` for reproducibility. Update it deliberately when rerunning the audit for a different assessment date.
+The audit uses a fixed date in `scripts/detect_data_issues.py` for reproducibility. Update it deliberately when rerunning the audit for a different assessment date. Matching reads the immutable raw CSV; cleaning then consumes both the issue register and match-candidate output.
 
 ## Run publisher seller-file verification
 
