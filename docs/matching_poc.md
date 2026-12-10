@@ -50,6 +50,12 @@ Each candidate includes:
 - Ownership changes and app rebranding require external verification.
 - The POC does not automatically merge or delete records.
 
+## Evidence and Source-of-Truth Hierarchy
+
+JioStar's [official announcement](https://www.jiostar.com/news/jiohotstar-unveiling-infinite-possibilities/) says JioHotstar brought together JioCinema and Disney+ Hotstar. The merger is therefore a public fact, not merely a name guess. However, row 1 and row 2 remain candidate source offers: compare app/store identifiers, content rights, inventory scope, seller path and deal IDs before linking their offers to one canonical item.
+
+For conflict resolution, use this evidence hierarchy: direct publisher confirmation and deal-level evidence; official ads.txt/app-ads.txt declarations cross-checked with sellers.json; source/curator feeds; normalized names and inferred aliases. Preserve source values and record provenance, reviewer and timestamp for every override.
+
 ## Production Improvements
 
 A production implementation should use stable identifiers such as app bundle IDs, store listing IDs, official domains and verified publisher IDs.
