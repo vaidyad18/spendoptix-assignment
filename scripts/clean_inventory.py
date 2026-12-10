@@ -64,26 +64,21 @@ df["suggested_language"] = ""
 df["suggestion_confidence"] = ""
 df["suggestion_evidence"] = ""
 
-# Suggestions are driven by configuration and remain separate from feed values.
-platform_suggestions = {
-    "swiggy": {
-        "value": "In-app / mobile app (provisional)",
-        "confidence": "Medium",
-        "evidence": "Google Play listing identifies Swiggy as a mobile app; confirm exact ad product and devices with publisher",
-    }
-}
-for app_name, suggestion in platform_suggestions.items():
+for app_name, suggestion in rules.get("suggested_attributes", {}).items():
     mask = df["app_or_channel"].astype(str).str.casefold().eq(app_name)
-    df.loc[mask, "suggested_platform_type"] = suggestion["value"]
-    df.loc[mask, "suggestion_confidence"] = suggestion["confidence"]
-    df.loc[mask, "suggestion_evidence"] = suggestion["evidence"]
+    for field in ("suggested_platform_type", "suggested_language"):
+        if field in suggestion:
+            df.loc[mask, field] = suggestion[field]
+    df.loc[mask, "suggestion_confidence"] = suggestion.get("confidence", "")
+    df.loc[mask, "suggestion_evidence"] = suggestion.get("evidence", "")
 
 for app_name, language in rules.get("expected_languages", {}).items():
     mask = df["app_or_channel"].astype(str).str.casefold().eq(app_name)
     df.loc[mask, "suggested_language"] = language
     df.loc[mask, "suggestion_confidence"] = "High"
+    evidence = rules.get("language_evidence", {}).get(app_name, "")
     df.loc[mask, "suggestion_evidence"] = (
-        f"Configured public-source evidence indicates {language}; package-level language still needs confirmation"
+        f"Public evidence indicates {language}: {evidence}. Package-level language still needs confirmation."
     )
 
 for youth_rule in rules.get("youth_package_rules", []):
