@@ -1,228 +1,111 @@
 # Part 3: Public Publisher Verification
 
-**Research date:** 10 December 2026  
+**Research date:** 11 December 2026  
 **Publishers selected:** ZEE5, Network18, Sun TV Network, and Swiggy.
 
-## 1. Verification Method
+## 1. Method and evidence standard
 
-I used the following process to check publisher and inventory information:
+For each publisher I separate four questions:
 
-1. Identify the official publisher, app, or channel using the publisher website and app-store listing.
-2. Check the app developer and ownership information.
-3. Locate the relevant `ads.txt` or `app-ads.txt` file using the developer website or publisher domain.
-4. Parse the seller declarations: advertising system domain, seller account ID, relationship type (`DIRECT` or `RESELLER`), and certification authority ID, where available.
-5. Cross-check seller IDs against the relevant exchange's `sellers.json`.
-6. Compare verified information with the sample dataset and record unresolved questions.
+1. Who owns or operates the app/channel?
+2. What platform and content does the public evidence establish?
+3. Which seller accounts are declared in the publisher's ads.txt/app-ads.txt, and are they DIRECT or RESELLER?
+4. Can those seller IDs be matched to the seller's entry in sellers.json, and does the evidence apply to this exact inventory/deal?
 
-**Important distinction:** `ads.txt` and `app-ads.txt` declare authorised seller relationships. `sellers.json` helps identify the seller behind an account. Neither alone proves that a specific package, geography, device type, or deal is available. Inventory-level confirmation is still required.
+A publisher or app-store listing can verify identity and supported devices, but it does not establish programmatic seller authorisation. An ads.txt/app-ads.txt declaration identifies a seller relationship for a domain/app; sellers.json helps identify the seller account. Neither alone proves that a particular package, geography, CTV device, deal ID, or campaign is available.
 
-## 2. Publisher Findings
+I added `scripts/verify_sellers.py` to fetch publisher ads.txt/app-ads.txt files, parse seller declarations, and check Google seller IDs against Google's published sellers.json. Run it from the repository root:
+
+```bash
+python scripts/verify_sellers.py
+```
+
+It writes fetch results and parsed seller declarations under `data/publisher_verification/`. The crawler is a reproducible collection aid, not an authorisation certification. It currently has a configured sellers.json endpoint for Google only; other ad systems are reported as not configured and need their own official endpoint. A 404, blocked request, or missing file is recorded as unavailable, not proof that the publisher has no authorised partners.
+
+## 2. Publisher findings
 
 ### A. ZEE5
 
 **Sample records:** Rows 12 and 13  
-**Sample publisher:** Zee Entertainment  
-**Sample inventory:** ZEE5 / Zee5  
-**Sample platform:** OTT
+**Sample names:** ZEE5 / Zee5  
+**Public identity evidence:** The Google Play listing and ZEE5 terms identify Z5X Global FZ-LLC as the app/service operator. ZEE5's help centre lists supported big-screen devices, including smart-TV platforms.
 
-**Public verification**
+**What the sample may get wrong:** The source publisher field says Zee Entertainment, while the public app/legal operator is Z5X Global FZ-LLC. Store the operating entity and parent/group relationship separately rather than overwriting one with the other. Rows 12 and 13 are strong identity candidates because the names normalize to the same app name, but language coverage and source offers still need separate treatment.
 
-- The Google Play listing identifies the app developer as **Z5X Global FZ-LLC**.
-- ZEE5's terms of use identify Z5X Global FZ LLC as the owner of the ZEE5 website and application.
-- The official help centre lists supported big-screen devices, including Android/Google TV, Samsung Smart TVs, LG Smart TVs, Apple TV, and Amazon Fire Stick.
+**Seller authorisation:** I did not establish a current, primary-source ZEE5 app-ads.txt seller declaration and matching seller records in this review. No SSP is labelled verified. The crawler can test the configured domain, but any fetched declarations must be reviewed against the app's actual developer domain and relevant sellers.json.
 
-**What the sample may be getting wrong**
-
-- Rows 12 and 13 use different spellings of the same app name. They are strong duplicate candidates, but should be matched using the app identifier and source-level evidence before merging.
-- The sample uses Zee Entertainment as the publisher. The legal operator named in the current app listing and terms is Z5X Global FZ-LLC. The canonical model should distinguish the operating entity from the parent or associated media group.
-- The two rows have conflicting language coverage. The app is presented as a multilingual service, but the exact language availability of each advertising package still needs confirmation.
-
-**Authorised ad systems and SSPs**
-
-I could not establish a current, directly accessible official ZEE5 `app-ads.txt` declaration or validate its seller accounts against exchange `sellers.json` during this review.
-
-Therefore, I am not listing any SSP as verified for ZEE5 inventory.
-
-**What remains unknown**
-
-- Current authorised direct and reseller accounts.
-- Whether the declared sellers apply to mobile, OTT, and CTV inventory.
-- Whether both sample offers represent the same inventory and commercial supply path.
-
-**How I would close the gap:** Obtain the official app-ads.txt URL from ZEE5's ad-operations team, validate each seller ID against the exchange's sellers.json, and request a sample deal ID and supply-chain evidence.
+**Open questions:** Which seller accounts apply to ZEE5 mobile versus CTV; whether the sample offers are the same supply; and which languages are available for the exact ad product.
 
 ### B. Network18 / News18 Tamil Nadu
 
 **Sample records:** Rows 6 and 7  
-**Sample publisher:** Network18  
-**Sample inventory:** News18 Tamil Nadu / News18 TamilNadu  
-**Sample platform:** CTV
+**Public identity evidence:** Network18's FY2024–25 annual report lists News18 Tamil Nadu among its regional television channels. Network18's Google Play developer listing identifies the publisher of its News18 news app.
 
-**Public verification**
+**What the sample may get wrong:** Rows 6 and 7 use spelling variants and are candidate duplicates, not a confirmed merge. The annual report supports the existence of the regional TV channel, but it does not prove that the sample's inventory is a CTV app or connected-TV programmatic placement. A mobile News18 app and a linear regional channel must remain distinct inventory products.
 
-- Network18's FY2024–25 annual report lists News18 Tamil Nadu among its regional television channels.
-- Network18's Google Play developer listing identifies Network18 as the developer of its News18 news application.
+**Seller authorisation:** I could not establish a current, primary-source seller declaration specific to the News18 Tamil Nadu CTV inventory. No SSP is labelled verified. A domain-level declaration, if retrieved for news18.com, must not be assumed to cover every Network18 app, channel, or deal.
 
-**What the sample may be getting wrong**
-
-- Rows 6 and 7 use different spellings of News18 Tamil Nadu and are likely duplicate candidates. The Chennai versus Tamil Nadu geography difference must be preserved until the actual targeting coverage is confirmed.
-- The annual report confirms the regional television channel's identity, but it does not establish that the sample's CTV inventory is delivered through a specific connected-TV app or device environment.
-- The News18 mobile app and News18 Tamil Nadu television channel should not be treated as the same inventory product.
-
-**Authorised ad systems and SSPs**
-
-I could not independently retrieve and validate a current official News18 Tamil Nadu-specific ads.txt or app-ads.txt seller declaration in this review.
-
-I therefore cannot confidently name an authorised SSP or classify any seller as DIRECT or RESELLER for this specific CTV inventory.
-
-**What remains unknown**
-
-- Whether the domain-level seller declarations apply to News18 Tamil Nadu's CTV inventory.
-- Which SSPs or exchanges can sell the specific channel or app inventory.
-- Whether the sample's CTV classification refers to a TV channel, a connected-TV app, or another distribution arrangement.
-
-**How I would close the gap:** Request the exact inventory domain or app identifier, official seller file, CTV distribution details, and a sample deal ID. Validate the seller IDs against the relevant exchange's sellers.json.
+**Open questions:** Exact app/channel identifier, CTV distribution partner, official seller-file URL, seller IDs and deal-level supply path.
 
 ### C. Sun TV Network / Sun NXT
 
 **Sample records:** Rows 3 and 4  
-**Sample publisher:** Sun TV Network  
-**Sample inventory:** Sun TV / Sun NXT
+**Public identity evidence:** The Sun NXT Google Play listing identifies Sun TV Network Limited as developer and describes a multilingual OTT service with connected-TV support. Sun TV's official website separately presents the Sun TV channel.
 
-**Public verification**
+**What the sample may get wrong:** Sun TV and Sun NXT are different products under the same publisher. They should not share one inventory ID merely because the parent is the same. Sun TV's sample CTV label needs clarification: a linear channel is not automatically programmatic CTV app inventory. Sun NXT's support for connected-TV devices does not, by itself, prove that the sample's OTT offer is available as CTV advertising.
 
-- The Sun NXT Google Play listing identifies **Sun TV Network Limited** as its developer.
-- The listing describes Sun NXT as a service offering movies, shows, and live television channels in multiple languages, including Tamil and Telugu.
-- The listing explicitly mentions support across phones, tablets, and connected TVs.
-- Sun TV's official website presents Sun TV as a television channel.
+**Seller authorisation:** I did not establish a current, primary-source Sun NXT app-ads.txt declaration or a seller declaration specific to Sun TV's CTV inventory. No SSP is labelled verified.
 
-**What the sample may be getting wrong**
-
-- Rows 3 and 4 should not be merged simply because they share the same parent publisher.
-- Sun TV is a television channel, whereas Sun NXT is an OTT application. They are different inventory products.
-- The sample classifies Sun TV as CTV. This needs clarification because a linear television channel is not automatically equivalent to programmatic CTV app inventory.
-- Sun NXT supports connected-TV devices, but the sample's OTT classification and specific advertising availability still need source confirmation.
-
-**Authorised ad systems and SSPs**
-
-I could not independently verify a current official Sun NXT app-ads.txt seller list or a seller declaration specific to Sun TV's CTV inventory.
-
-No SSP is therefore marked as verified.
-
-**What remains unknown**
-
-- Whether Sun NXT has separate authorised seller relationships for mobile and CTV.
-- Which exchanges or SSPs can sell its connected-TV inventory.
-- Whether the sample's Sun TV offer is linear television inventory or programmatic CTV inventory.
-
-**How I would close the gap:** Ask Sun TV Network for the official app-ads.txt and ads.txt locations, supported inventory environments, seller IDs, and confirmation of whether the two products have separate deal and supply paths.
+**Open questions:** Separate seller relationships for Sun NXT mobile and CTV, and whether row 3 describes linear TV or a programmatic CTV product.
 
 ### D. Swiggy
 
 **Sample record:** Row 8  
-**Sample publisher:** Swiggy  
-**Sample inventory:** Swiggy  
-**Sample platform:** CTV
+**Public identity evidence:** The Google Play listing identifies Swiggy Limited as the developer of the Swiggy mobile application. A third-party AppRankTrends monitor reports one declaration from `swiggy.com/app-ads.txt`:
 
-**Public verification**
+```
+google.com, pub-2814910563621907, DIRECT
+```
 
-- Swiggy's Google Play listing identifies Swiggy Limited as the app developer.
-- AppRankTrends, a third-party app-ads.txt monitoring service, reports one seller account for `swiggy.com/app-ads.txt`, identified as Google AdMob / Ad Manager.
-- The reported declaration is:
+The third-party page displays a check date of 6 December 2026. This is secondary crawl evidence, not a direct retrieval by me from Swiggy's origin.
 
-  `google.com, pub-2814910563621907, DIRECT`
+**What the sample may get wrong:** The sample labels Swiggy as CTV. The app-store listing supports the existence of a mobile app, so the row should be held for clarification and a provisional in-app suggestion can be recorded separately. This does not prove that Swiggy has no separate CTV product. Geography is missing.
 
-- The AppRankTrends page displays the file check date as **12/6/2026** (6 December 2026). This is a secondary crawl result, not an independently validated publisher confirmation.
+**Seller authorisation:** The third-party monitor reports Google as DIRECT. I have not independently confirmed the current origin file or matched the publisher ID against Google's sellers.json. Therefore this is **reported, not verified**. No RESELLER relationship was established by the evidence reviewed.
 
-**What the sample may be getting wrong**
+**Open questions:** Does the reported Google seller account apply to the exact inventory in row 8? Is there a separate CTV product? What geo and delivery environment does the offer cover?
 
-- The sample classifies Swiggy as CTV. The app-store evidence identifies a mobile application, but this alone does not prove that Swiggy has no separate CTV advertising offering.
-- The geography field is missing.
-- The inventory's exact advertising environment, supported devices, and delivery mechanism are not supplied.
+## 3. Verification summary
 
-**Authorised ad systems and SSPs**
-
-The third-party crawl reports Google AdMob / Ad Manager as a DIRECT seller account.
-
-No RESELLER relationship was established from the evidence reviewed. I also did not independently validate the reported seller ID against Google's sellers.json.
-
-This should be treated as a reported declaration requiring primary-source confirmation, not a complete list of Swiggy's authorised advertising partners.
-
-**What remains unknown**
-
-- Whether the reported account applies to the same inventory represented in the sample.
-- Whether Swiggy has any separate CTV inventory.
-- Whether other seller accounts or SSP relationships exist.
-- The campaign geography and actual delivery environment.
-
-**How I would close the gap:** Confirm the current app-ads.txt directly with Swiggy, validate the seller ID against Google's sellers.json, and request the exact inventory product and device-level delivery details.
-
-## 3. Summary of Verification
-
-| Publisher | Identity / ownership finding | Seller verification | Main sample concern |
+| Publisher | Public identity / product finding | Seller-file evidence | Status |
 |---|---|---|---|
-| ZEE5 | App operator identified as Z5X Global FZ-LLC | Not independently verified | Duplicate naming, ownership representation, language conflict |
-| Network18 | News18 Tamil Nadu confirmed as a regional TV channel | Not independently verified | Duplicate naming and unproven CTV delivery |
-| Sun TV Network | Sun NXT developer confirmed as Sun TV Network Limited | Not independently verified | Linear TV channel and OTT app are different products |
-| Swiggy | App developer identified as Swiggy Limited | Google DIRECT account reported by third-party crawl; seller ID not independently validated | CTV classification and missing geography |
+| ZEE5 | App operator identified as Z5X Global FZ-LLC; smart-TV support listed | No primary seller declaration validated | Partially verified identity; seller path unverified |
+| Network18 | News18 Tamil Nadu identified as a regional TV channel | No seller declaration validated for this CTV inventory | Partially verified identity; CTV/seller path unverified |
+| Sun TV Network | Sun TV channel and Sun NXT OTT app are distinct products | No primary seller declaration validated | Partially verified identity; seller path unverified |
+| Swiggy | Swiggy Limited identified as mobile-app developer | Google DIRECT account reported by third-party monitor; not independently matched to sellers.json | Partially verified; reported seller evidence only |
 
-## 4. What This Means for SpendOptix
+**Important:** This review does not establish a definitive authorised SSP list for any of the four sample offers. It would be misleading to invent seller names or label an unverified seller relationship as DIRECT/RESELLER. The crawler makes the retrieval and validation step reproducible; its generated results must be inspected before making stronger claims.
 
-Public verification should enrich the canonical inventory model, not overwrite source data blindly.
+## 4. Sources
 
-I would store the following evidence for every publisher and inventory item:
-
-- Official publisher and operating entity.
-- App or channel name and stable identifier.
-- Official website and app-store listing.
-- ads.txt / app-ads.txt URL.
-- Advertising system domain and seller account ID.
-- DIRECT or RESELLER relationship.
-- sellers.json validation result.
-- Evidence URL and retrieval timestamp.
-- Verification status and reviewer notes.
-
-I would use three verification states:
-
-- **Verified:** Public evidence supports the identity or seller relationship and the relevant seller ID has been checked.
-- **Partially verified:** Some publisher or app details are confirmed, but seller or inventory-level evidence is incomplete.
-- **Unverified:** The required evidence could not be established.
-
-A missing or inaccessible seller file should not automatically be treated as proof of unauthorised inventory. It should trigger a verification request and remain clearly flagged.
-
-## 5. Sources
-
-All sources below were reviewed on 10 December 2026 unless otherwise indicated.
-
-### ZEE5
 - [ZEE5 Google Play listing](https://play.google.com/store/apps/details?id=com.graymatrix.did)
 - [ZEE5 Terms of Use](https://www.zee5.com/termsofuse)
-- [ZEE5 supported devices and system requirements](https://helpcenter.zee5.com/portal/en/kb/articles/what-are-the-supported-devices-and-system-requirements)
-
-### Network18
+- [ZEE5 supported devices](https://helpcenter.zee5.com/portal/en/kb/articles/what-are-the-supported-devices-and-system-requirements)
 - [Network18 Google Play developer listing](https://play.google.com/store/apps/developer?hl=en_IN&id=Network18)
 - [Network18 Annual Report 2024–25](https://nsearchives.nseindia.com/annual_reports/AR_26541_NETWORK18_2024_2025_A_11062025193548.pdf)
-
-### Sun TV Network
 - [Sun NXT Google Play listing](https://play.google.com/store/apps/details?id=com.suntv.sunnxt)
 - [Sun TV Network official website](https://www.sunnetwork.in/)
 - [Sun NXT official website](https://www.sunnxt.com/)
-
-### Swiggy
 - [Swiggy Google Play listing](https://play.google.com/store/apps/details?id=in.swiggy.android)
 - [Swiggy app-ads.txt](https://swiggy.com/app-ads.txt)
-- [Third-party AppRankTrends app-ads.txt monitoring result](https://appranktrends.com/en/app/android/in.swiggy.android?country=in) — page displays a check date of 12/6/2026 (6 December 2026).
+- [AppRankTrends third-party Swiggy app-ads.txt monitor](https://appranktrends.com/en/app/android/in.swiggy.android?country=in) — reports a Google DIRECT declaration; checked 6 December 2026.
+- [Polimer News official About page](https://www.polimernews.com/about-us) — identifies Polimer News as a Tamil news channel.
+- [TRAI FTA channel list (31 March 2026)](https://www.trai.gov.in/sites/default/files/2026-04/List%20of%20FTA%20channels%20%28Other%20than%20pay%20channel%20reported%20to%20TRAI%20by%20broadcasters%29%20as%20on%2031.03.2026.pdf) — lists Polimer News as Tamil.
+- [Google ads.txt/app-ads.txt guidance](https://support.google.com/admanager/answer/7441288)
+- [Google DIRECT and RESELLER definitions](https://support.google.com/adsense/answer/9785052)
+- [Google sellers.json guidance](https://support.google.com/admanager/answer/9761171)
+- [IAB Tech Lab ads.txt](https://iabtechlab.com/ads.txt/)
 
-### Industry standards
-- [Google: ads.txt and app-ads.txt overview](https://support.google.com/admanager/answer/7441288)
-- [Google: DIRECT and RESELLER definitions](https://support.google.com/adsense/answer/9785052)
-- [Google: sellers.json explanation](https://support.google.com/admanager/answer/9761171)
-- [IAB Tech Lab: ads.txt and app-ads.txt](https://iabtechlab.com/ads.txt/)
+## 5. Limitations and next steps
 
-## 6. Limitations
-
-This review establishes public identity and product evidence where available. It does not establish a complete or definitive list of authorised SSPs for all four publishers.
-
-For three publishers, I could not independently validate current seller declarations. For Swiggy, the seller information comes from a third-party crawl and still requires primary-source and sellers.json validation.
-
-The next verification step should be direct confirmation from publisher ad-operations teams, supported by seller files, seller IDs, sample deal IDs, and supply-chain evidence.
+A failed or unavailable seller-file request is not proof that inventory is unauthorised. Seller-file evidence must be connected to the exact app/domain, inventory product, seller account, and deal. For each publisher, the next step is to obtain the official file location and a sample deal ID from ad operations, then validate every seller account against its ad system's sellers.json and confirm the supply path.
