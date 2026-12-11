@@ -34,7 +34,7 @@ It writes fetch results and parsed seller declarations under `data/publisher_ver
 
 **What the sample may get wrong:** The source publisher field says Zee Entertainment, while the public app/legal operator is Z5X Global FZ-LLC. Store the operating entity and parent/group relationship separately rather than overwriting one with the other. Rows 12 and 13 are strong identity candidates because the names normalize to the same app name, but language coverage and source offers still need separate treatment.
 
-**Seller authorisation:** I did not establish a current, primary-source ZEE5 app-ads.txt seller declaration and matching seller records in this review. No SSP is labelled verified. The crawler can test the configured domain, but any fetched declarations must be reviewed against the app's actual developer domain and relevant sellers.json.
+**Seller authorisation:** The 11 December automated run returned HTTP 403 for both `zee5.com/ads.txt` and `zee5.com/app-ads.txt`. I attempted browser retrieval on the `www.zee5.com` host but could not obtain current file contents in this environment. The crawler is configured to retry the `www` host with a browser-like User-Agent, but that retry has not yet run. No current seller declaration is verified; the access block is not evidence that ZEE5 has no authorised sellers.
 
 **Open questions:** Which seller accounts apply to ZEE5 mobile versus CTV; whether the sample offers are the same supply; and which languages are available for the exact ad product.
 
@@ -45,7 +45,19 @@ It writes fetch results and parsed seller declarations under `data/publisher_ver
 
 **What the sample may get wrong:** Rows 6 and 7 use spelling variants and are candidate duplicates, not a confirmed merge. The annual report supports the existence of the regional TV channel, but it does not prove that the sample's inventory is a CTV app or connected-TV programmatic placement. A mobile News18 app and a linear regional channel must remain distinct inventory products.
 
-**Seller authorisation:** I could not establish a current, primary-source seller declaration specific to the News18 Tamil Nadu CTV inventory. No SSP is labelled verified. A domain-level declaration, if retrieved for news18.com, must not be assumed to cover every Network18 app, channel, or deal.
+**Domain-level ad-system declarations (News18.com):** The retrieved `news18.com` ads.txt and app-ads.txt contain 1,612 declarations: 456 DIRECT and 1,156 RESELLER. The most frequent declared ad systems are:
+
+| Ad system domain | DIRECT | RESELLER | Total declarations |
+|---|---:|---:|---:|
+| Google (`google.com`) | 68 | 73 | 141 |
+| PubMatic (`pubmatic.com`) | 27 | 109 | 136 |
+| Rubicon Project / Magnite (`rubiconproject.com`) | 20 | 96 | 116 |
+| Smart AdServer (`smartadserver.com`) | 9 | 64 | 73 |
+| OpenX (`openx.com`) | 10 | 50 | 60 |
+
+These are seller relationships declared for the `news18.com` domain, aggregated across ads.txt and app-ads.txt. DIRECT means the publisher declares a direct relationship with that seller account; RESELLER means the seller is authorised through another entity. This does **not** prove that these paths apply to the News18 Tamil Nadu CTV channel, its exact app/device, or any specific deal. The sample provides no seller ID or deal evidence to make that connection.
+
+**Seller authorisation:** I could not establish a current, primary-source seller declaration specific to the News18 Tamil Nadu CTV inventory. These declarations identify the ad systems present in the News18.com domain files, but must not be assumed to cover every Network18 app, channel, or deal.
 
 **Open questions:** Exact app/channel identifier, CTV distribution partner, official seller-file URL, seller IDs and deal-level supply path.
 
@@ -56,7 +68,7 @@ It writes fetch results and parsed seller declarations under `data/publisher_ver
 
 **What the sample may get wrong:** Sun TV and Sun NXT are different products under the same publisher. They should not share one inventory ID merely because the parent is the same. Sun TV's sample CTV label needs clarification: a linear channel is not automatically programmatic CTV app inventory. Sun NXT's support for connected-TV devices does not, by itself, prove that the sample's OTT offer is available as CTV advertising.
 
-**Seller authorisation:** In the 11 December crawler run, both configured sunnxt.com endpoints returned HTTP 403. No Sun NXT ads.txt/app-ads.txt declarations were retrieved in this run. This is an access limitation, not evidence that no authorised sellers exist. No SSP is labelled verified for the sample offers.
+**Seller authorisation:** The 11 December automated run returned HTTP 403 for both `sunnxt.com/ads.txt` and `sunnxt.com/app-ads.txt`. I attempted browser retrieval on the `www.sunnxt.com` host but could not obtain current file contents in this environment. The crawler is configured to retry the `www` host with a browser-like User-Agent, but that retry has not yet run. No current seller declaration is verified; the access block is not evidence that Sun NXT has no authorised sellers.
 
 **Open questions:** Separate seller relationships for Sun NXT mobile and CTV, and whether row 3 describes linear TV or a programmatic CTV product.
 
@@ -100,7 +112,6 @@ This is primary publisher-file evidence of a Google DIRECT declaration on the re
 - [Sun TV Network official website](https://www.sunnetwork.in/)
 - [Sun NXT official website](https://www.sunnxt.com/)
 - [Swiggy Google Play listing](https://play.google.com/store/apps/details?id=in.swiggy.android)
-- [Swiggy app-ads.txt](https://swiggy.com/app-ads.txt)
 - [Swiggy app-ads.txt](https://swiggy.com/app-ads.txt) — retrieved directly by the crawler; contains a Google DIRECT declaration.
 - [Polimer News official About page](https://www.polimernews.com/about-us) — identifies Polimer News as a Tamil news channel.
 - [TRAI FTA channel list (31 March 2026)](https://www.trai.gov.in/sites/default/files/2026-04/List%20of%20FTA%20channels%20%28Other%20than%20pay%20channel%20reported%20to%20TRAI%20by%20broadcasters%29%20as%20on%2031.03.2026.pdf) — lists Polimer News as Tamil.
@@ -116,10 +127,10 @@ A failed or unavailable seller-file request is not proof that inventory is unaut
 
 ## 6. Reproducible crawler run (11 December 2026)
 
-The latest collection output records 8 configured file requests. Four returned HTTP 200: Network18/News18 ads.txt and app-ads.txt, and Swiggy ads.txt and app-ads.txt. Both configured ZEE5 endpoints and both configured Sun NXT endpoints returned HTTP 403 and are recorded as unavailable. A 403 indicates that the crawler could not retrieve the file; it is not evidence that the publisher has no authorised sellers.
+The automated run checked eight configured publisher-file URLs. Network18/News18 and Swiggy ads.txt/app-ads.txt returned HTTP 200; ZEE5 and Sun NXT returned HTTP 403 on both configured endpoints. Browser retrieval attempts against the `www` hosts did not expose current file contents in this environment. The crawler configuration now uses `www.zee5.com` and `www.sunnxt.com` with a browser-like User-Agent for a repeat attempt, but that network retry has not yet been executed. The current checked-in fetch report therefore retains the confirmed 403 results. This access limitation is inconclusive and does not imply that no authorised sellers exist.
 
-The collection pass parsed 1,614 declarations from the four retrieved files: 1,612 from Network18's two files and two from Swiggy's two files. These are parsed publisher-file declarations, not 1,614 unique sellers. The optional validation pass checked 239 distinct sellers.json domains and reported 1,332 seller-ID matches, 215 IDs not found, 21 HTTP 403 failures and 46 other fetch/lookup errors. These are declaration-level lookup outcomes, not an authorisation success rate. The Swiggy app-ads.txt declaration observed was `google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0`; its seller ID matched a sellers.json entry identifying Swiggy Limited (`swiggy.com`). This is domain-level evidence only and does not prove authorisation for row 8's exact inventory or CTV classification.
+The four retrieved files yielded 1,614 declarations: 1,612 from Network18 and two from Swiggy. Network18's declarations comprise 456 DIRECT and 1,156 RESELLER relationships. The top domain-level ad systems are listed in section 2B. The 1,614 rows are declarations, not unique sellers, and repeated entries can occur across ads.txt and app-ads.txt.
 
-The crawler's default mode performs collection only. The optional `--validate-sellers-json` run checked 239 distinct sellers.json domains against the 1,614 parsed declarations. It reported 1,332 seller-ID matches, 215 IDs not found, 21 HTTP 403 fetch failures and 46 other fetch/lookup errors. These are declaration-level lookup outcomes, not a publisher or inventory authorisation rate. A match means the seller ID was present in the fetched sellers.json response; it does not establish that the publisher's declaration covers the sample package, app, device, geography, CTV placement or deal. The 1,614 declarations also include repeated entries across ads.txt and app-ads.txt and should not be described as 1,614 unique sellers.
+The sellers.json validation checked 239 distinct ad-system domains. After correcting the Bidscube row, results are 1,332 seller-ID matches, 216 IDs not found, 21 HTTP 403 fetch failures and 45 other fetch/lookup errors. The Bidscube endpoint returned a parseable sellers.json with zero seller records, so seller ID `1605` is now explicitly classified as not found rather than left as a misleading “Loaded sellers.json” status. These are declaration-level lookup outcomes, not an authorisation success rate. A seller-ID match establishes only that the account appears in that ad system's sellers.json; it does not establish that the publisher declaration covers a particular package, app, device, geography, CTV placement or deal.
 
-The Swiggy declaration `google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0` was matched to a sellers.json entry identifying Swiggy Limited (`swiggy.com`). This strengthens the domain-level seller identity evidence for Swiggy. It still does not prove that row 8's specific inventory is authorised or that its CTV classification is correct. Network18's 1,612 declarations are mostly a broad seller/intermediary declaration set; no sample News18 Tamil Nadu seller ID or deal was supplied to connect those entries to rows 6–7. Seller-file matches for other declarations must not be generalized to those rows.
+The Swiggy declaration `google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0` matched a sellers.json entry identifying Swiggy Limited (`swiggy.com`). This is domain-level seller identity evidence only. Network18's declarations likewise cannot be mapped to rows 6–7 without an exact seller ID and deal/supply-path evidence.
