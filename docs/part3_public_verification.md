@@ -71,11 +71,11 @@ OWNERDOMAIN=swiggy.com
 google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0
 ```
 
-This is primary publisher-file evidence of a Google DIRECT declaration on the retrieved domain. The seller ID was not cross-checked against Google's sellers.json in the committed collection run, and the declaration does not prove that it applies to row 8's exact inventory or CTV label.
+This is primary publisher-file evidence of a Google DIRECT declaration on the retrieved domain. The optional validation run matched this seller ID to a sellers.json entry identifying Swiggy Limited (`swiggy.com`). This strengthens the domain-level identity evidence, but the declaration still does not prove that it applies to row 8's exact inventory or CTV label.
 
 **What the sample may get wrong:** The sample labels Swiggy as CTV. The app-store listing supports the existence of a mobile app, so the row should be held for clarification and a provisional in-app suggestion can be recorded separately. This does not prove that Swiggy has no separate CTV product. Geography is missing.
 
-**Seller authorisation:** The directly retrieved app-ads.txt declares Google as DIRECT. The declaration is **observed in the publisher file, but not cross-checked against Google's sellers.json** in this run. It is not proof of row 8's exact inventory-level authorisation. No RESELLER relationship was established by the Swiggy file reviewed.
+**Seller authorisation:** The directly retrieved app-ads.txt declares Google as DIRECT. The optional validation run matched the seller ID to a sellers.json entry identifying Swiggy Limited (`swiggy.com`). This is a domain-level seller identity match, not proof of row 8's exact inventory-level authorisation. No RESELLER relationship was established by the Swiggy file reviewed.
 
 **Open questions:** Does the declared Google seller account apply to the exact inventory in row 8? Is there a separate CTV product? What geo and delivery environment does the offer cover?
 
@@ -86,7 +86,7 @@ This is primary publisher-file evidence of a Google DIRECT declaration on the re
 | ZEE5 | App operator identified as Z5X Global FZ-LLC; smart-TV support listed | No primary seller declaration validated | Partially verified identity; seller path unverified |
 | Network18 | News18 Tamil Nadu identified as a regional TV channel | No seller declaration validated for this CTV inventory | Partially verified identity; CTV/seller path unverified |
 | Sun TV Network | Sun TV channel and Sun NXT OTT app are distinct products | No primary seller declaration validated | Partially verified identity; seller path unverified |
-| Swiggy | Swiggy Limited identified as mobile-app developer | Publisher app-ads.txt directly retrieved; Google DIRECT declaration observed, not matched to sellers.json | Partially verified; domain-level declaration only |
+| Swiggy | Swiggy Limited identified as mobile-app developer | Google DIRECT declaration in app-ads.txt matched to a sellers.json entry for Swiggy Limited (`swiggy.com`) | Domain-level seller identity matched; row 8 inventory/deal remains unverified |
 
 **Important:** This review does not establish a definitive authorised SSP list for any of the four sample offers. It would be misleading to invent seller names or label an unverified seller relationship as DIRECT/RESELLER. The crawler makes the retrieval and validation step reproducible; its generated results must be inspected before making stronger claims.
 
@@ -119,7 +119,7 @@ A failed or unavailable seller-file request is not proof that inventory is unaut
 
 The latest collection output records 8 configured file requests. Four returned HTTP 200: Network18/News18 ads.txt and app-ads.txt, and Swiggy ads.txt and app-ads.txt. Both configured ZEE5 endpoints and both configured Sun NXT endpoints returned HTTP 403 and are recorded as unavailable. A 403 indicates that the crawler could not retrieve the file; it is not evidence that the publisher has no authorised sellers.
 
-The collection pass parsed 1,614 declarations from the four retrieved files: 1,612 from Network18's two files and two from Swiggy's two files. These are parsed publisher-file declarations, not 1,614 unique or validated sellers. The run did not cross-check seller IDs against sellers.json. The Swiggy app-ads.txt declaration observed was `google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0`; this is domain-level evidence only and does not prove authorisation for row 8's exact inventory or CTV classification.
+The collection pass parsed 1,614 declarations from the four retrieved files: 1,612 from Network18's two files and two from Swiggy's two files. These are parsed publisher-file declarations, not 1,614 unique sellers. The optional validation pass checked 239 distinct sellers.json domains and reported 1,332 seller-ID matches, 215 IDs not found, 21 HTTP 403 failures and 46 other fetch/lookup errors. These are declaration-level lookup outcomes, not an authorisation success rate. The Swiggy app-ads.txt declaration observed was `google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0`; its seller ID matched a sellers.json entry identifying Swiggy Limited (`swiggy.com`). This is domain-level evidence only and does not prove authorisation for row 8's exact inventory or CTV classification.
 
 The crawler's default mode performs collection only. The optional `--validate-sellers-json` run checked 239 distinct sellers.json domains against the 1,614 parsed declarations. It reported 1,332 seller-ID matches, 215 IDs not found, 21 HTTP 403 fetch failures and 46 other fetch/lookup errors. These are declaration-level lookup outcomes, not a publisher or inventory authorisation rate. A match means the seller ID was present in the fetched sellers.json response; it does not establish that the publisher's declaration covers the sample package, app, device, geography, CTV placement or deal. The 1,614 declarations also include repeated entries across ads.txt and app-ads.txt and should not be described as 1,614 unique sellers.
 
