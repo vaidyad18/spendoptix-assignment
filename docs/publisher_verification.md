@@ -1,6 +1,5 @@
 # Public Publisher and Seller Verification
 
-**Research date:** 11 December 2026  
 **Publishers selected:** ZEE5, Network18, Sun TV Network, and Swiggy.
 
 ## 1. Method and evidence standard
