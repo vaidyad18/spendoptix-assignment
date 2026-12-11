@@ -9,8 +9,8 @@ RULES_FILE = BASE_DIR / "config" / "validation_rules.json"
 INPUT_FILE = BASE_DIR / "data" / "raw_inventory.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "data_quality_issues.csv"
 
-AUDIT_DATE = pd.Timestamp("2026-12-10")  # Fixed assessment date for reproducibility.
-STALE_AFTER_DAYS = 90
+AUDIT_DATE = pd.Timestamp("2026-12-11")  # Fixed assessment date for reproducibility.
+STALE_AFTER_DAYS = 30
 
 df = pd.read_csv(INPUT_FILE)
 rules = json.loads(RULES_FILE.read_text(encoding="utf-8"))
@@ -63,9 +63,11 @@ for _, row in df.iterrows():
         add_issue(row, "Platform mismatch", "Critical", "Display format is classified as CTV",
                   "Verify actual delivery environment and format")
 
-    if normalize_name(row["app_or_channel"]) == "swiggy" and row["platform_type"] == "CTV":
-        add_issue(row, "Platform mismatch", "Critical", "Swiggy is classified as CTV",
-                  "Verify the exact advertising product, supported devices and platform classification")
+    for mismatch_rule in rules.get("platform_mismatch_rules", []):
+        if (normalize_name(row["app_or_channel"]) == normalize_name(mismatch_rule["app_or_channel"])
+                and row["platform_type"] == mismatch_rule["platform_type"]):
+            add_issue(row, "Platform mismatch", mismatch_rule.get("severity", "High"),
+                      mismatch_rule["problem"], mismatch_rule["recommendation"])
 
     expected_language = rules.get("expected_languages", {}).get(
         str(row["app_or_channel"]).casefold()
