@@ -33,5 +33,15 @@
         "Bumble"
       ]
     }
+  ],
+  "freshness_threshold_days": 30,
+  "platform_mismatch_rules": [
+    {
+      "app_or_channel": "Swiggy",
+      "platform_type": "CTV",
+      "severity": "Critical",
+      "problem": "Swiggy is classified as CTV",
+      "recommendation": "Verify the exact advertising product, supported devices and platform classification"
+    }
   ]
 }
