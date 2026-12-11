@@ -22,7 +22,7 @@ The analysis preserves all 16 original records. No records have been deleted, an
 | Inconsistent geography taxonomy | 1–4, 6–7, 10, 14, 16 | Values mix country codes, cities, states, regions, and broad labels such as Metro. This makes filtering and matching unreliable. | Adopt a standard geography hierarchy with country, state, city, and region fields. Preserve the original source value for traceability. |
 | Missing commercial data | 13 | Row 13 has no average CPM, limiting price comparison and package evaluation. | Request the missing value or explicitly mark it unavailable. Do not estimate it from another source offer. |
 | Zero estimated impressions | 15 | A record with zero estimated impressions may not represent currently available or deliverable inventory. | Confirm availability and reporting period. Keep it out of sellable inventory until validated. |
-| Stale records | 1, 10 | Row 1 was last updated on 2 November 2025 and row 10 on 30 August 2026. Stale data can make pricing and availability unreliable. | Introduce source-specific freshness rules and request refreshed data before activating stale offers. |
+| Stale records (30-day threshold) | 1, 3–7, 10–11, 14–15 | Ten of 16 records are older than 30 days as of 11 December 2026. Rows 3, 4 and 7 are 57, 57 and 90 days old respectively; other stale rows are also flagged in the audit output. | Request refreshed source data for every active offer older than 30 days; target at least 95% freshness compliance. |
 | Product identity ambiguity | 3–4 | Sun TV and Sun NXT belong to the same parent publisher but represent different products: a linear TV channel and an OTT service. | Maintain separate canonical inventory records under the same publisher. |
 | Brand-safety consideration | 10, 16 | Tinder and Bumble both appear in a Youth Pack. Their inclusion requires appropriate age eligibility and campaign suitability controls. | Apply age and brand-safety restrictions to both properties before making the package available. |
 
@@ -47,7 +47,7 @@ The following prioritisation considers buyer impact and quantifies the scale whe
 
 | Priority | Issue | Business impact |
 |---|---|---|
-| 1 | Potential duplicate inventory | The three candidate pairs contain 149.9M of 321.5M monthly-equivalent record impressions (46.6%). This is an upper-bound exposure measure, not proven duplicated reach: identity and overlap still require verification. |
+| 1 | Potential duplicate inventory | The three candidate pairs contain 149.9M of 289.6M monthly-equivalent record impressions (51.8%). This is an upper-bound exposure measure, not proven duplicated reach: identity and overlap still require verification. |
 | 2 | Impression-period inconsistency | Row 3's 1.1M daily figure becomes an estimated 33M over 30 days. Treating daily as monthly understates the record's monthly-equivalent volume by 31.9M. |
 | 3 | Platform and format mismatches | Swiggy is labelled CTV and GQ India is labelled CTV with a 300x250 display format. Both can mislead buyers about the actual device and placement. |
 | 4 | Currency and pricing validity | Row 2 is USD while the others are INR; row 5 has floor ₹120 above average ₹95. Both prevent reliable price comparisons until verified. |
@@ -62,11 +62,11 @@ The cleaning process follows a conservative approach: standardise what can be st
 1. **No destructive changes:** All 16 original rows are retained. Raw fields remain available for comparison. Suggested corrections are stored separately with confidence and evidence notes.
 2. **Potential duplicates:** Rows 1–2, 6–7, and 12–13 are flagged as candidate matches. They are not merged without identifier-level verification.
 3. **Currency:** INR values are copied into normalised INR fields. The USD record remains unconverted because no FX rate and conversion date were supplied.
-4. **Impressions:** The daily impression figure in row 3 is converted into a 30-day estimate of 33 million. The original value and period are retained.
+4. **Impressions:** The daily impression figure in row 3 is converted once into a 30-day estimate of 33 million. The normalized monthly-equivalent total across all 16 records is 289.6M; do not add the 31.9M uplift again. The original value and period are retained.
 5. **Geography:** `IN` is normalised to `India`. Ambiguous values such as `Metro`, `South India`, and `AP;Telangana` are retained and flagged for further standardisation.
 6. **Product identity:** Sun TV and Sun NXT remain separate inventory products.
 7. **Pricing:** The floor and average CPM values for row 5 are preserved pending source confirmation.
-8. **Availability and classification:** Records with zero impressions or unresolved platform/format mismatches are blocked from planner-facing use until verified.
+8. **Availability and classification:** Planner visibility is separate from activation sellability: `visible` means no detected data-quality issue, `warning` means discoverable with review flags, and `hidden` means blocked by a critical issue. Records with zero impressions or unresolved platform/format mismatches are hidden until verified. None is cleared for activation without inventory-level seller and deal evidence.
 
 ### Record status definitions
 
@@ -80,7 +80,7 @@ The cleaning process follows a conservative approach: standardise what can be st
 - Duplicate matching is a candidate-generation process, not proof that two records represent the same inventory.
 - Matching scores are heuristic prioritisation scores, not calibrated probabilities.
 - Public information may confirm a publisher or app identity but does not automatically prove that a particular source has authorised access to that inventory.
-- The freshness audit uses 10 December 2026 as its reference date. This should be configurable in a production pipeline.
+- The reproducible freshness audit uses 11 December 2026 as its reference date and a 30-day threshold, matching the proposed 95% active-offer freshness gate. Ten of 16 sample records (62.5%) exceed the threshold; the sample therefore does not meet the target.
 
 ## 6. Outcome
 
