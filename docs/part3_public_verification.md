@@ -57,7 +57,7 @@ It writes fetch results and parsed seller declarations under `data/publisher_ver
 
 **What the sample may get wrong:** Sun TV and Sun NXT are different products under the same publisher. They should not share one inventory ID merely because the parent is the same. Sun TV's sample CTV label needs clarification: a linear channel is not automatically programmatic CTV app inventory. Sun NXT's support for connected-TV devices does not, by itself, prove that the sample's OTT offer is available as CTV advertising.
 
-**Seller authorisation:** The configured sunnxt.com app-ads.txt was retrieved successfully and contains domain-level seller declarations. Those declarations do not establish seller authorisation for a specific Sun NXT app placement or Sun TV CTV inventory, and seller IDs were not cross-checked against sellers.json in this run. No SSP is labelled verified for the sample offers.
+**Seller authorisation:** In the 11 December crawler run, both configured sunnxt.com endpoints returned HTTP 403. No Sun NXT ads.txt/app-ads.txt declarations were retrieved in this run. This is an access limitation, not evidence that no authorised sellers exist. No SSP is labelled verified for the sample offers.
 
 **Open questions:** Separate seller relationships for Sun NXT mobile and CTV, and whether row 3 describes linear TV or a programmatic CTV product.
 
@@ -115,10 +115,10 @@ This is primary publisher-file evidence of a Google DIRECT declaration on the re
 A failed or unavailable seller-file request is not proof that inventory is unauthorised. Seller-file evidence must be connected to the exact app/domain, inventory product, seller account, and deal. For each publisher, the next step is to obtain the official file location and a sample deal ID from ad operations, then validate every seller account against its ad system's sellers.json and confirm the supply path.
 
 
-## 6. Reproducible crawler run (10 December 2026)
+## 6. Reproducible crawler run (11 December 2026)
 
-The committed collection output records 8 configured file requests. Six returned HTTP 200: Network18/News18 ads.txt and app-ads.txt, Sun NXT ads.txt and app-ads.txt, and Swiggy ads.txt and app-ads.txt. Both configured ZEE5 endpoints returned HTTP 403 and are recorded as unavailable; this is not evidence that ZEE5 has no authorised sellers.
+The latest collection output records 8 configured file requests. Four returned HTTP 200: Network18/News18 ads.txt and app-ads.txt, and Swiggy ads.txt and app-ads.txt. Both configured ZEE5 endpoints and both configured Sun NXT endpoints returned HTTP 403 and are recorded as unavailable. A 403 indicates that the crawler could not retrieve the file; it is not evidence that the publisher has no authorised sellers.
 
-The collection pass parsed 6,516 seller declarations from the retrieved files. It was run with `--skip-sellers-json`, so the declaration rows have not been independently matched against sellers.json. Treat these as parsed publisher-file declarations, not as 6,516 validated sellers or verified supply paths.
+The collection pass parsed 1,614 declarations from the four retrieved files: 1,612 from Network18's two files and two from Swiggy's two files. These are parsed publisher-file declarations, not 1,614 unique or validated sellers. The run did not cross-check seller IDs against sellers.json. The Swiggy app-ads.txt declaration observed was `google.com, pub-2814910563621907, DIRECT, f08c47fec0942fa0`; this is domain-level evidence only and does not prove authorisation for row 8's exact inventory or CTV classification.
 
-The crawler's default mode now performs collection only. Optional `--validate-sellers-json` validation fetches each distinct ad-system domain once and reuses the indexed response across declarations. Even a matching sellers.json entry does not prove that a declaration covers the sample package, app, device, geography, CTV placement or deal.
+The crawler's default mode performs collection only. Optional `--validate-sellers-json` validation fetches each distinct ad-system domain once and reuses the indexed response across declarations. Even a matching sellers.json entry does not prove that a declaration covers the sample package, app, device, geography, CTV placement or deal.
