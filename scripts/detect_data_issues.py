@@ -10,10 +10,10 @@ INPUT_FILE = BASE_DIR / "data" / "raw_inventory.csv"
 OUTPUT_FILE = BASE_DIR / "data" / "data_quality_issues.csv"
 
 AUDIT_DATE = pd.Timestamp("2026-12-11")  # Fixed assessment date for reproducibility.
-STALE_AFTER_DAYS = 30
 
 df = pd.read_csv(INPUT_FILE)
 rules = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+STALE_AFTER_DAYS = int(rules.get("freshness_threshold_days", 30))
 issues = []
 
 
