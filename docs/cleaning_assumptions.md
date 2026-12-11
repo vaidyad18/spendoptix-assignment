@@ -30,6 +30,14 @@
 - Swiggy is suggested as an in-app/mobile app because its Google Play listing identifies a mobile application. This does not rule out a separate CTV product; publisher confirmation is required.
 - Both Tinder and Bumble appear in the Youth Pack. Require age eligibility and brand-safety review for both.
 
+## Freshness
+- Active offers should be refreshed within 30 days; this threshold supports the proposed 95% freshness gate.
+- The audit reference date is 11 December 2026. Records older than 30 days are flagged for refresh.
+
+## Planner visibility and sellability
+- `visible` means no detected data-quality issue; `warning` means discoverable with review flags; `hidden` means blocked by a critical issue.
+- Planner visibility does not mean the offer is cleared for activation.
+
 ## Sellability
 - No row is marked sellable for activation. The sample does not establish inventory-level seller authorization, current availability, or a valid deal path.
 - A hold is an operational gate, not a claim that the publisher can never sell the inventory.
