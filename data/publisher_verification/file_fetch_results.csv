@@ -1,9 +1,9 @@
-﻿publisher,requested_url,final_url,http_status,checked_at_utc,result
-ZEE5,https://zee5.com/ads.txt,https://zee5.com/ads.txt,403,2026-12-10T19:20:11.693583+00:00,Not available
-ZEE5,https://zee5.com/app-ads.txt,https://zee5.com/app-ads.txt,403,2026-12-10T19:20:11.693583+00:00,Not available
-Network18 / News18,https://news18.com/ads.txt,https://www.news18.com/ads.txt,200,2026-12-10T19:20:11.693583+00:00,Fetched
-Network18 / News18,https://news18.com/app-ads.txt,https://www.news18.com/app-ads.txt,200,2026-12-10T19:20:11.693583+00:00,Fetched
-Sun TV Network / Sun NXT,https://sunnxt.com/ads.txt,https://www.sunnxt.com:443/ads.txt,200,2026-12-10T19:20:11.693583+00:00,Fetched
-Sun TV Network / Sun NXT,https://sunnxt.com/app-ads.txt,https://www.sunnxt.com:443/app-ads.txt,200,2026-12-10T19:20:11.693583+00:00,Fetched
-Swiggy,https://swiggy.com/ads.txt,https://www.swiggy.com:443/ads.txt,200,2026-12-10T19:20:11.693583+00:00,Fetched
-Swiggy,https://swiggy.com/app-ads.txt,https://www.swiggy.com:443/app-ads.txt,200,2026-12-10T19:20:11.693583+00:00,Fetched
+publisher,requested_url,final_url,http_status,checked_at_utc,result
+ZEE5,https://zee5.com/ads.txt,https://zee5.com/ads.txt,403,2026-12-11T05:36:53.937458+00:00,Not available
+ZEE5,https://zee5.com/app-ads.txt,https://zee5.com/app-ads.txt,403,2026-12-11T05:36:53.937458+00:00,Not available
+Network18 / News18,https://news18.com/ads.txt,https://www.news18.com/ads.txt,200,2026-12-11T05:36:53.937458+00:00,Fetched
+Network18 / News18,https://news18.com/app-ads.txt,https://www.news18.com/app-ads.txt,200,2026-12-11T05:36:53.937458+00:00,Fetched
+Sun TV Network / Sun NXT,https://sunnxt.com/ads.txt,https://www.sunnxt.com:443/ads.txt,403,2026-12-11T05:36:53.937458+00:00,Not available
+Sun TV Network / Sun NXT,https://sunnxt.com/app-ads.txt,https://www.sunnxt.com:443/app-ads.txt,403,2026-12-11T05:36:53.937458+00:00,Not available
+Swiggy,https://swiggy.com/ads.txt,https://www.swiggy.com:443/ads.txt,200,2026-12-11T05:36:53.937458+00:00,Fetched
+Swiggy,https://swiggy.com/app-ads.txt,https://www.swiggy.com:443/app-ads.txt,200,2026-12-11T05:36:53.937458+00:00,Fetched
