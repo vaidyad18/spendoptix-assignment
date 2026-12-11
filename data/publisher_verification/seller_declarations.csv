@@ -289,7 +289,7 @@ Network18 / News18,ads.txt,https://www.news18.com/ads.txt,315,smartadserver.com,
 Network18 / News18,ads.txt,https://www.news18.com/ads.txt,316,smartadserver.com,4074,RESELLER,,Seller ID not found in fetched file,,,,2026-12-11T05:41:49.311548+00:00
 Network18 / News18,ads.txt,https://www.news18.com/ads.txt,320,google.com,pub-7656682772678940,DIRECT,f08c47fec0942fa0,Found in sellers.json (https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json),,,PUBLISHER,2026-12-11T05:41:49.311548+00:00
 Network18 / News18,ads.txt,https://www.news18.com/ads.txt,321,purifydigital.com,999,DIRECT,,Seller ID not found in fetched file,,,,2026-12-11T05:41:49.311548+00:00
-Network18 / News18,ads.txt,https://www.news18.com/ads.txt,322,ssp.bidscube.com,1605,DIRECT,,Loaded sellers.json (https://ssp.bidscube.com/sellers.json),,,,2026-12-11T05:41:49.311548+00:00
+Network18 / News18,ads.txt,https://www.news18.com/ads.txt,322,ssp.bidscube.com,1605,DIRECT,,Seller ID not found in fetched file (sellers.json contained 0 seller records),,,,2026-12-11T05:41:49.311548+00:00
 Network18 / News18,ads.txt,https://www.news18.com/ads.txt,323,waardex.com,208894,DIRECT,,Found in sellers.json (https://waardex.com/sellers.json),Purify Digital Ltd.,purifydigital.com,BOTH,2026-12-11T05:41:49.311548+00:00
 Network18 / News18,ads.txt,https://www.news18.com/ads.txt,324,crystall.io,308895,DIRECT,,Found in sellers.json (https://www.crystall.io/sellers.json),FlameDigital,fitnesscolumnist.com,BOTH,2026-12-11T05:41:49.311548+00:00
 Network18 / News18,ads.txt,https://www.news18.com/ads.txt,325,xandr.com,13117,RESELLER,,Seller ID not found in fetched file,,,,2026-12-11T05:41:49.311548+00:00
