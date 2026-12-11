@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHERS_FILE = ROOT / "config" / "publisher_domains.json"
 OUTPUT_DIR = ROOT / "data" / "publisher_verification"
-USER_AGENT = "SpendOptix-Assignment-Verification/1.0"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 # Google publishes sellers.json at this storage URL rather than
 # https://google.com/sellers.json. Other domains use the standard /sellers.json path.
@@ -110,7 +110,10 @@ def validate_seller(row: dict, timeout: int, cache: dict):
     domain = row["ad_system_domain"]
     load_status, sellers_index = load_sellers_index(domain, timeout, cache)
     if not sellers_index:
-        row["sellers_json_status"] = load_status
+        if load_status.startswith("Loaded sellers.json"):
+            row["sellers_json_status"] = "Seller ID not found in fetched file (sellers.json contained 0 seller records)"
+        else:
+            row["sellers_json_status"] = load_status
         return
 
     match = sellers_index.get(row["seller_id"])
