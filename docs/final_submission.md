@@ -1,9 +1,5 @@
 # SpendOptix: Inventory Data Quality & Product Proposal
 
-**Role:** Junior Product Manager (Builder)  
-**Candidate:** Vaidya Dandriyal  
-**Date:** 11 December 2026
-
 ## 1. Executive Summary
 
 I audited 16 sample inventory records and built Python workflows for data-quality checks, conservative cleaning, candidate matching and publisher seller-file verification. My recommendation is to establish source-backed canonical inventory identity and verify supply before exposing offers to media planners.
