@@ -1,29 +1,37 @@
 row_id,category,severity,problem,recommendation
-1,Freshness,High,Data is 403 days old,Request a fresh source update
+1,Freshness,High,Data is 404 days old,Request a fresh source update; active offers should be refreshed within 30 days
+1,Potential duplicate,High,Potential inventory alias: JioCinema / JioHotstar,"Verify stable app/channel identifiers, ownership and source offer before linking"
 2,Currency,Critical,CPM is denominated in USD,Normalize currency using a documented exchange rate and date
 2,Geography normalization,Medium,Geography contains non-canonical aliases: IN,Map aliases to canonical geographic names
+2,Potential duplicate,High,Potential inventory alias: JioCinema / JioHotstar,"Verify stable app/channel identifiers, ownership and source offer before linking"
 3,Impressions,High,Impressions are reported daily instead of monthly,Normalize to monthly using a documented assumption
+3,Inventory identity,High,"Products Sun TV, Sun NXT share a publisher but are distinct products",Keep separate inventory IDs and verify publisher/platform metadata
+3,Freshness,High,Data is 57 days old,Request a fresh source update; active offers should be refreshed within 30 days
 4,Geography ambiguity,Medium,Geography lacks precise targeting definition: South India,Define geographic hierarchy and targeting boundaries
+4,Inventory identity,High,"Products Sun TV, Sun NXT share a publisher but are distinct products",Keep separate inventory IDs and verify publisher/platform metadata
+4,Freshness,High,Data is 57 days old,Request a fresh source update; active offers should be refreshed within 30 days
 5,Pricing,Critical,Floor CPM exceeds average CPM,Verify floor and average CPM definitions and values with the source
 5,Language,High,Polimer News is listed without expected language Tamil,Verify language against publisher evidence; expected language is Tamil
+5,Freshness,High,Data is 40 days old,Request a fresh source update; active offers should be refreshed within 30 days
+6,Potential duplicate,High,Potential inventory alias: News18 Tamil Nadu / News18 TamilNadu,"Verify stable app/channel identifiers, ownership and source offer before linking"
+6,Freshness,High,Data is 40 days old,Request a fresh source update; active offers should be refreshed within 30 days
+7,Potential duplicate,High,Potential inventory alias: News18 Tamil Nadu / News18 TamilNadu,"Verify stable app/channel identifiers, ownership and source offer before linking"
+7,Freshness,High,Data is 90 days old,Request a fresh source update; active offers should be refreshed within 30 days
 8,Completeness,High,Geography is missing,Verify targeting geography with the source
 8,Platform mismatch,Critical,Swiggy is classified as CTV,"Verify the exact advertising product, supported devices and platform classification"
 10,Geography ambiguity,Medium,Geography lacks precise targeting definition: Metro,Define geographic hierarchy and targeting boundaries
-10,Freshness,High,Data is 102 days old,Request a fresh source update
+10,Freshness,High,Data is 103 days old,Request a fresh source update; active offers should be refreshed within 30 days
 10,Brand safety,High,Tinder appears in a Youth package,"Apply age-eligibility, 18+ and brand-safety controls to the package"
 11,Platform mismatch,Critical,Display format is classified as CTV,Verify actual delivery environment and format
+11,Freshness,High,Data is 31 days old,Request a fresh source update; active offers should be refreshed within 30 days
+12,Potential duplicate,High,Potential inventory alias: ZEE5 / Zee5,"Verify stable app/channel identifiers, ownership and source offer before linking"
+12,Attribute conflict,High,Potentially identical inventory has conflicting language coverage: ZEE5 / Zee5,Verify language availability with publisher or source
 13,Completeness,High,Average CPM is missing,Request missing pricing data
+13,Potential duplicate,High,Potential inventory alias: ZEE5 / Zee5,"Verify stable app/channel identifiers, ownership and source offer before linking"
+13,Attribute conflict,High,Potentially identical inventory has conflicting language coverage: ZEE5 / Zee5,Verify language availability with publisher or source
 14,Geography normalization,Medium,Geography contains non-canonical aliases: AP;Telangana,Map aliases to canonical geographic names
+14,Freshness,High,Data is 36 days old,Request a fresh source update; active offers should be refreshed within 30 days
 15,Availability,Critical,Estimated impressions are zero,Verify inventory availability before listing as sellable
+15,Freshness,High,Data is 36 days old,Request a fresh source update; active offers should be refreshed within 30 days
 16,Geography ambiguity,Medium,Geography lacks precise targeting definition: Metro,Define geographic hierarchy and targeting boundaries
 16,Brand safety,High,Bumble appears in a Youth package,"Apply age-eligibility, 18+ and brand-safety controls to the package"
-1,Potential duplicate,High,Potential inventory alias: JioCinema / JioHotstar,"Verify stable app/channel identifiers, ownership and source offer before linking"
-2,Potential duplicate,High,Potential inventory alias: JioCinema / JioHotstar,"Verify stable app/channel identifiers, ownership and source offer before linking"
-6,Potential duplicate,High,Potential inventory alias: News18 Tamil Nadu / News18 TamilNadu,"Verify stable app/channel identifiers, ownership and source offer before linking"
-7,Potential duplicate,High,Potential inventory alias: News18 Tamil Nadu / News18 TamilNadu,"Verify stable app/channel identifiers, ownership and source offer before linking"
-12,Potential duplicate,High,Potential inventory alias: ZEE5 / Zee5,"Verify stable app/channel identifiers, ownership and source offer before linking"
-13,Potential duplicate,High,Potential inventory alias: ZEE5 / Zee5,"Verify stable app/channel identifiers, ownership and source offer before linking"
-12,Attribute conflict,High,Potentially identical inventory has conflicting language coverage: ZEE5 / Zee5,Verify language availability with publisher or source
-13,Attribute conflict,High,Potentially identical inventory has conflicting language coverage: ZEE5 / Zee5,Verify language availability with publisher or source
-3,Inventory identity,High,"Products Sun TV, Sun NXT share a publisher but are distinct products",Keep separate inventory IDs and verify publisher/platform metadata
-4,Inventory identity,High,"Products Sun TV, Sun NXT share a publisher but are distinct products",Keep separate inventory IDs and verify publisher/platform metadata
