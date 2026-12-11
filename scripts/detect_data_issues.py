@@ -94,8 +94,9 @@ for _, row in df.iterrows():
 
     age_days = (AUDIT_DATE - pd.to_datetime(row["last_updated"])).days
     if age_days > STALE_AFTER_DAYS:
-        add_issue(row, "Freshness", "High", f"Data is {age_days} days old",
-                  "Request a fresh source update")
+        freshness_severity = "Medium" if age_days <= 90 else "High"
+        add_issue(row, "Freshness", freshness_severity, f"Data is {age_days} days old",
+                  "Request a fresh source update; active offers should be refreshed within 30 days")
 
     for youth_rule in rules.get("youth_package_rules", []):
         apps = {name.casefold() for name in youth_rule["apps"]}
