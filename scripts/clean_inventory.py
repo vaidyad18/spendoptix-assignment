@@ -123,6 +123,13 @@ df["data_quality_status"] = df.apply(row_gate, axis=1)
 # No row is cleared for activation without inventory-level seller and deal evidence.
 df["sellable_for_activation"] = False
 df["sellability_reason"] = "Not cleared: sample lacks complete inventory-level seller authorization, availability and deal evidence"
+
+# Planner visibility is separate from activation sellability.
+df["planner_visibility"] = df["data_quality_status"].map({
+    "Clean": "visible",
+    "Needs Review": "warning",
+    "Blocked - verification required": "hidden",
+}).fillna("hidden")
 df.loc[df["data_quality_status"].str.startswith("Blocked"), "sellability_reason"] = "Hold: critical data issue plus missing inventory-level authorization evidence"
 
 df = df.drop(columns=["issue_categories"])
@@ -161,6 +168,7 @@ assumptions = """# Inventory Data Cleaning Assumptions
 - Both Tinder and Bumble appear in the Youth Pack. Require age eligibility and brand-safety review for both.
 
 ## Sellability
+- Planner visibility is separate from activation sellability: Clean rows are visible, Needs Review rows carry warnings, and critical blocked rows are hidden.
 - No row is marked sellable for activation. The sample does not establish inventory-level seller authorization, current availability, or a valid deal path.
 - A hold is an operational gate, not a claim that the publisher can never sell the inventory.
 """
