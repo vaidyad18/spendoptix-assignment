@@ -55,4 +55,4 @@ AI assistance was used to review code paths, identify edge cases, structure the 
 
 ---
 
-**Appendix:** Detailed issue register, cleaning assumptions, schema, matching POC, publisher evidence and scripts are included in the repository.
+**Supporting detail:** [Data quality and cleaning](data_quality_and_cleaning.md) · [Canonical data model](canonical_data_model.md) · [Publisher verification](publisher_verification.md) · [Product proposal](product_proposal.md) · [Matching method](inventory_matching_method.md) · [Cleaning assumptions](cleaning_assumptions.md). The repository also includes the raw and cleaned CSVs, issue register, match candidates, scripts and publisher verification outputs.
