@@ -94,19 +94,14 @@ python scripts/verify_sellers.py
 python scripts/verify_sellers.py --validate-sellers-json --timeout 5
 ```
 
-Outputs are written under `data/publisher_verification/`. **Before submission, rerun the optional validation command and commit the refreshed CSV outputs** so the checked-in evidence matches the validation results summarized in the documentation. The currently tracked CSV snapshot predates the latest sellers.json validation run.
+Outputs are written under `data/publisher_verification/`.
 
 - `file_fetch_results.csv`
 - `seller_declarations.csv`
 - Retrieved publisher text files where available
 
-The default mode collects publisher files and parses DIRECT/RESELLER declarations. The optional flag checks seller IDs against sellers.json, fetching each distinct ad-system domain once and reusing the response. After the latest run, refresh the two generated CSVs in Git: Google uses its published sellers.json endpoint; other ad systems are checked at the standard `/sellers.json` path and may require a documented endpoint override.
+The default mode collects publisher files and parses DIRECT/RESELLER declarations. The optional flag checks seller IDs against sellers.json, fetching each distinct ad-system domain once and reusing the response. Google uses its published sellers.json endpoint; other ad systems are checked at the standard `/sellers.json` path and may require a documented endpoint override.
 
-```powershell
-git add data/publisher_verification/file_fetch_results.csv data/publisher_verification/seller_declarations.csv
-git commit -m "Refresh publisher seller verification results"
-git push origin main
-```
 
 **Interpretation limits:** A sellers.json match identifies a seller account; it does not prove that a declaration applies to a particular package, app, device, geography, CTV placement or deal. A 403, 404, timeout or parsing error means the file could not be verified by this crawler, not that the publisher has no authorised sellers. Inspect the outputs and confirm the exact supply path with publisher ad operations before activation.
 
